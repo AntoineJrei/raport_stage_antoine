@@ -1,0 +1,3356 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames*,x11names*}{xcolor}
+%
+\documentclass[
+  10pt,
+  french,
+]{article}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{amssymb,amsmath}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Développement d'un Système de Localisation Indoor pour le Terrassement Autonome},
+  pdfauthor={Antoine},
+  pdflang={fr-FR},
+  colorlinks=true,
+  linkcolor=blue,
+  filecolor=Maroon,
+  citecolor=blue,
+  urlcolor=blue,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{longtable,booktabs}
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small Rapport de Stage - HERACLES Robotics}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\captionsetup{font=footnotesize,labelfont=bf,format=hang}
+\floatplacement{figure}{H}
+\floatplacement{table}{H}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{23pt}
+\ifxetex
+  % Load polyglossia as late as possible: uses bidi with RTL langages (e.g. Hebrew, Arabic)
+  \usepackage{polyglossia}
+  \setmainlanguage[]{french}
+\else
+  \usepackage[shorthands=off,main=french]{babel}
+\fi
+
+\title{Développement d'un Système de Localisation Indoor pour le
+Terrassement Autonome}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+
+\makeatother
+\subtitle{Rapport de Stage - HERACLES Robotics}
+\author{Antoine Jreissati}
+\date{2025}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\clearpage
+
+
+\vspace{1em}
+
+\vspace{1em}
+
+\setstretch{1.3}
+\hypertarget{rapport-de-stage---duxe9veloppement-dun-systuxe8me-de-localisation-indoor-pour-le-terrassement-autonome}{%
+\section{Rapport de Stage - Développement d'un Système de Localisation
+Indoor pour le Terrassement
+Autonome}\label{rapport-de-stage---duxe9veloppement-dun-systuxe8me-de-localisation-indoor-pour-le-terrassement-autonome}}
+
+
+\vspace{1em}
+
+\textbf{Stagiaire:} Antoine Jreissati \textbf{Entreprise:} HERACLES
+Robotics \textbf{Période:} aout 2025 - janvier 2026 \textbf{Tuteur
+entreprise:} M. Hoffmann \textbf{Tuteur académique:} M. Ait
+
+\vspace{1em}
+
+\hypertarget{remerciements}{%
+\subsection{Remerciements}\label{remerciements}}
+
+Je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont
+contribué à la réussite de ce stage et à l'aboutissement de ce projet.
+
+Je remercie tout d'abord \textbf{M. Hoffmann}, mon tuteur entreprise
+chez HERACLES Robotics, pour son encadrement, ses conseils précieux et
+sa disponibilité tout au long de ce stage. Son expertise et sa confiance
+m'ont permis de mener à bien ce projet ambitieux.
+
+Mes remerciements vont également à \textbf{HERACLES Robotics} pour
+m'avoir accueilli au sein de cette entreprise innovante et pour m'avoir
+donné l'opportunité de travailler sur un projet aussi stimulant dans le
+domaine de la robotique autonome et du terrassement intelligent.
+
+Je souhaite remercier \textbf{l'ESME Sudria}, mon école d'ingénieurs,
+pour la qualité de la formation reçue qui m'a permis d'acquérir les
+compétences théoriques et pratiques nécessaires pour mener à bien ce
+stage.
+
+Je remercie également \textbf{M. Ait}, mon directeur de majeure à l'ESME
+Sudria, pour son suivi académique et ses conseils qui m'ont guidé dans
+le choix de ce stage et dans mon parcours de formation.
+
+
+\clearpage
+
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
+
+\hypertarget{contexte-du-secteur}{%
+\subsubsection{1.1 Contexte du secteur}\label{contexte-du-secteur}}
+
+Le secteur de la construction représente un marché colossal avec un
+chiffre d'affaires annuel dépassant 300 milliards d'euros en France
+(2023) et plusieurs milliers de milliards de dollars à l'échelle
+mondiale. Les opérations de terrassement constituent environ 20\% de
+cette activité, une phase préalable et indispensable pour aplanir les
+terrains, dégager les fondations et creuser les tranchées destinées aux
+réseaux.
+
+Malgré son importance économique, ce secteur fait face à des défis
+majeurs : pénurie chronique de main-d'œuvre qualifiée, conditions de
+travail pénibles et dangereuses pour les opérateurs, et pression
+croissante pour réduire l'empreinte environnementale. En 2024, la France
+comptait 213 850 projets de recrutement dans le BTP, avec un taux de
+difficulté à recruter atteignant 72,7\% au niveau national. Les
+conducteurs d'engins figurent officiellement sur la liste des métiers en
+tension publiée au Journal Officiel en mai 2024.
+
+\hypertarget{pruxe9sentation-dheracles-robotics}{%
+\subsubsection{1.2 Présentation d'HERACLES
+Robotics}\label{pruxe9sentation-dheracles-robotics}}
+
+Fondée en 2020, HERACLES Robotics s'attache à développer et
+industrialiser le terrassement autonome. L'entreprise instrumente,
+robotise et rend autonomes des engins de terrassement (chargeuses à
+chenilles, chargeuses à pneus, pelleteuses). L'ambition est claire :
+sortir l'opérateur de la cabine pour le transformer en superviseur d'une
+flotte d'engins autonomes, en sécurité.
+
+\textbf{Organisation et méthodologie de travail}
+
+L'équipe permanente compte une dizaine d'ingénieurs épaulés par des
+stagiaires et alternants. La gestion de projet s'appuie sur des méthodes
+agiles avec : - Des entretiens individuels (1-to-1) mensuels pour le
+suivi personnalisé - Des sprints de développement structurés - Des
+outils de gestion de tâches (to-do lists) - Un système de pointage - Des
+présentations hebdomadaires le lundi pour synchroniser l'équipe -
+Participation à des conférences sectorielles (ROSCON FR)
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/Screenshot from 2025-11-17 10-11-27.png}
+\end{center}
+
+\emph{Figure 1.1 : Organigramme de l'équipe HERACLES Robotics.
+L'entreprise est structurée autour de pôles spécialisés (Software,
+Hardware, Stratégie) permettant une collaboration transversale sur les
+projets d'automatisation.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image.png}
+\end{center}
+
+\emph{Figure 1.2 : Photo du dépôt HERACLES à Mont-Saint-Aignan. Vue
+d'ensemble des machines autonomisées (chargeuses, pelleteuses) et de
+l'équipe sur le site de développement et de tests.}
+
+HERACLES Robotics collabore avec les laboratoires normands IRSEEM et
+ISEL et bénéficie du soutien du programme France 2030 via le projet
+PROMETE. L'entreprise propose aujourd'hui des prestations de
+terrassement autonome clés en main aux entreprises de travaux publics.
+
+\hypertarget{probluxe9matique-et-objectifs-du-stage}{%
+\subsubsection{1.3 Problématique et objectifs du
+stage}\label{probluxe9matique-et-objectifs-du-stage}}
+
+\textbf{Le verrou technologique}
+
+Actuellement, les engins autonomes d'HERACLES s'appuient sur un GPS RTK
+centimétrique pour évoluer en extérieur. Cependant, de nombreux sites
+industriels (centrales de mélange, fonderies, centres de tri des
+déchets) exigent désormais une intervention en environnement indoor.
+L'absence de couverture GPS dans ces environnements constitue un verrou
+technologique majeur limitant l'accès à ces marchés stratégiques et
+empêchant un fonctionnement 24/7 des machines.
+
+\textbf{La problématique}
+
+Comment développer une solution de localisation haute précision
+permettant la navigation autonome d'engins de terrassement en
+environnement indoor, avec une précision suffisante pour franchir des
+passages étroits (±20 cm de marge) tout en gérant les contraintes
+spécifiques : structures métalliques créant des réflexions radio,
+poussière gênant les capteurs optiques, vibrations mécaniques ?
+
+\textbf{Objectifs du stage}
+
+L'objectif principal de ce stage est de lever ce verrou technologique en
+développant et validant une solution de localisation indoor permettant
+de substituer le système GPS RTK par un système alternatif. Plus
+spécifiquement :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Familiarisation} avec le matériel et les outils utilisés chez
+  HERACLES
+\item
+  \textbf{Valider} une brique logicielle de localisation haute précision
+  basée sur les balises ultrason Marvelmind
+\item
+  \textbf{Intégrer} d'autres capteurs (IMU) dans une fusion
+  multisensorielle sous ROS2
+\item
+  \textbf{Optimiser} les paramètres du système avec des méthodes
+  d'optimisation automatique
+\item
+  \textbf{Déployer} la solution sur une machine de terrassement grandeur
+  nature et démontrer qu'elle peut remplacer le GPS
+\end{enumerate}
+
+\hypertarget{structure-du-rapport-et-duxe9roulement-chronologique}{%
+\subsubsection{1.4 Structure du rapport et déroulement
+chronologique}\label{structure-du-rapport-et-duxe9roulement-chronologique}}
+
+Ce rapport suit la progression chronologique du stage :
+
+\textbf{Phase 1 : État de l'art} (Section 3) - Analyse comparative des
+technologies de localisation indoor - Justification du choix de
+Marvelmind - Étude des méthodes de fusion de capteurs (EKF)
+
+\textbf{Phase 2 : Familiarisation avec le matériel} (Section 4) -
+Découverte du matériel hardware (SBG Ellipse, Jetson Orin, Marvelmind) -
+Prise en main des outils software (ROS2, PlotJuggler, FreeCAD, Bambu
+Lab) - Compréhension du fonctionnement des technologies de localisation
+
+\textbf{Phase 3 : Expérimentations et conception} (Section 5) - Tests
+préliminaires manuels (déplacement du hedge à la main) -
+Expérimentations sur les contraintes (ligne de vue, calibration) -
+Développement du système double balise pour l'orientation - Tentative
+avec le mode Real-Time Player de Marvelmind (échec : latence 3-5s) -
+Développement d'un filtre de Kalman étendu (EKF) pour la fusion
+multi-capteurs - Première optimisation des paramètres Q et R avec Optuna
+sur trajectoires manuelles
+
+\textbf{Phase 4 : Déploiement sur machine réelle et optimisation finale}
+(Section 6) - Collaboration hardware (M. Letourneur) pour installation
+mécanique sur machine - Installation des mâts outdoor pour simulation
+indoor (4m de hauteur) - Acquisition systématique de données machine
+réelles (ROS bags avec vérité terrain GPS RTK) - Optimisation bayésienne
+exhaustive avec Optuna (TPE) : 34 paramètres simultanés - Tests
+progressifs (1 zone, 2 zones, comparaison GPS/Marvelmind) - Résolution
+du problème d'auto-calibration (positionnement géoréférencé avec M.
+Faucon)
+
+\textbf{Résultats obtenus} : Ce stage a permis de démontrer la
+faisabilité technique du remplacement du GPS par le système Marvelmind
+en environnement indoor, avec une précision de 1.75 cm (meilleur
+résultat) et un écart moyen de ±5 cm avec le GPS RTK, ouvrant la voie à
+l'automatisation de tâches jusqu'alors impossibles à robotiser.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{contexte-et-enjeux}{%
+\subsection{2. Contexte et enjeux}\label{contexte-et-enjeux}}
+
+\hypertarget{pruxe9sentation-du-terrassement}{%
+\subsubsection{2.1 Présentation du
+terrassement}\label{pruxe9sentation-du-terrassement}}
+
+Le terrassement désigne l'ensemble des opérations de préparation d'un
+terrain avant construction : nivellement, excavation, remblaiement, et
+compactage. Ces travaux utilisent principalement des \textbf{chargeuses
+à chenilles} (bulldozers), \textbf{chargeuses à pneus} (wheel loaders),
+\textbf{pelleteuses} (excavateurs), et \textbf{compacteurs}. Une
+chargeuse à chenilles, par exemple, pèse 15-30 tonnes et peut déplacer
+jusqu'à 5 m³ de terre par cycle. Les tâches typiques incluent : décapage
+de la terre végétale, terrassement de plateformes, creusement de
+tranchées pour réseaux, et mise en forme de terrains. Ces opérations
+représentent 20\% de l'activité construction en France et constituent
+une phase préalable indispensable à tout projet de bâtiment ou
+d'infrastructure.
+
+\hypertarget{les-enjeux-de-responsabilituxe9-sociuxe9tale-de-lentreprise-rse}{%
+\subsubsection{2.2 Les enjeux de responsabilité sociétale de
+l'entreprise
+(RSE)}\label{les-enjeux-de-responsabilituxe9-sociuxe9tale-de-lentreprise-rse}}
+
+L'automatisation des engins de terrassement développée par HERACLES
+Robotics répond à une triple urgence : sociale, environnementale et
+économique.
+
+\hypertarget{protection-de-la-santuxe9-et-suxe9curituxe9-des-travailleurs}{%
+\paragraph{2.2.1 Protection de la santé et sécurité des
+travailleurs}\label{protection-de-la-santuxe9-et-suxe9curituxe9-des-travailleurs}}
+
+Les conducteurs d'engins sont exposés à de nombreux dangers :
+\textbf{troubles musculosquelettiques} (vibrations, postures contraintes
+provoquant des douleurs lombaires chroniques), \textbf{risques
+d'accidents graves} (23\% des accidents du BTP selon l'INRS, 2024 :
+renversements, collisions), et \textbf{exposition à des environnements
+dangereux} (fonderies, produits chimiques, atmosphères irrespirables).
+La fatigue et les conditions de travail en cabine (bruit, poussière,
+chaleur) augmentent les risques d'accidents. Le rapport annuel 2023 de
+l'Assurance Maladie - Risques Professionnels confirme que le secteur du
+BTP reste l'un des plus accidentogènes en France.
+
+En sortant l'opérateur de la cabine, HERACLES transforme le conducteur
+en superviseur de flotte, éliminant l'exposition directe aux dangers
+tout en revalorisant le poste (compétences en supervision, robotique,
+gestion multi-machines).
+
+\hypertarget{ruxe9ponse-uxe0-la-crise-de-main-dux153uvre}{%
+\paragraph{2.2.2 Réponse à la crise de
+main-d'œuvre}\label{ruxe9ponse-uxe0-la-crise-de-main-dux153uvre}}
+
+Avec 213 850 projets de recrutement en 2024 et 72,7\% de difficultés à
+recruter selon l'enquête Besoins en Main-d'Œuvre de France Travail
+(2024), le BTP connaît une pénurie critique. Les conducteurs d'engins,
+métier officiellement en tension (Journal Officiel, mai 2024), sont
+difficiles à recruter en raison de la pénibilité du travail et du
+caractère saisonnier des activités. Des parcs entiers de machines
+restent à l'arrêt faute d'opérateurs qualifiés. L'automatisation permet
+à un superviseur de gérer plusieurs machines simultanément,
+démultipliant l'efficacité.
+
+\hypertarget{enjeux-environnementaux}{%
+\paragraph{2.2.3 Enjeux
+environnementaux}\label{enjeux-environnementaux}}
+
+Les engins de terrassement consomment plusieurs dizaines de litres de
+gazole par jour, avec une consommation au ralenti pouvant atteindre 4L/h
+(Hiboo, 2024). Les machines autonomes permettent une \textbf{réduction
+de 17\% de la consommation de GNR} (AFP, études sectorielles et rapports
+constructeurs Caterpillar, Liebherr) grâce à l'optimisation des
+trajectoires, l'élimination des temps morts et une utilisation continue
+sans fatigue. À l'échelle du secteur (20\% des 300 milliards d'euros de
+la construction en France), l'impact est considérable. L'automatisation
+facilite également l'électrification des flottes (rotation machines
+actives/en charge).
+
+\textbf{Impact du stage}
+
+Ce stage, en levant le verrou de la localisation indoor, étend ces
+bénéfices RSE à des environnements jusqu'alors inaccessibles à
+l'automatisation : fonderies, centres de tri, centrales de mélange. Il
+permet d'automatiser les tâches les plus dangereuses (manutention de
+métaux en fusion, atmosphères irrespirables) qui étaient condamnées à
+rester manuelles car cloisonnées en indoor sans GPS.
+
+Ces enjeux socio-économiques et environnementaux justifient le
+développement d'une solution de localisation indoor haute précision.
+Avant de présenter les travaux réalisés durant le stage, la section
+suivante propose un état de l'art des technologies disponibles et
+justifie les choix techniques retenus.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{uxe9tat-de-lart}{%
+\subsection{3. État de l'art}\label{uxe9tat-de-lart}}
+
+Cette section présente une revue critique des technologies de
+positionnement en environnement intérieur, en analysant leurs principes
+de fonctionnement, leurs performances et leurs limites selon des
+critères objectifs. L'analyse multicritère permettra de déterminer
+quelle technologie répond aux exigences spécifiques du terrassement
+autonome en milieu confiné.
+
+\hypertarget{probluxe9matique-du-positionnement-en-labsence-de-signaux-satellitaires}{%
+\subsubsection{3.1 Problématique du positionnement en l'absence de
+signaux
+satellitaires}\label{probluxe9matique-du-positionnement-en-labsence-de-signaux-satellitaires}}
+
+Les systèmes de navigation par satellite (GNSS) constituent la référence
+pour le positionnement en extérieur, offrant une couverture mondiale
+avec une précision métrique. Cependant, leur principe de fonctionnement
+repose sur la réception directe de signaux radio en provenance de
+satellites situés à 20 000 km d'altitude. En environnement confiné
+(entrepôts, tunnels, fonderies, centres de tri), deux obstacles
+physiques rendent les GNSS inutilisables :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Absence de visibilité directe des satellites} : Les signaux
+  GNSS (bandes L1 \textasciitilde1,5 GHz et L2 \textasciitilde1,2 GHz)
+  ne traversent pas les structures en béton armé ou métalliques.
+  L'atténuation dépasse 40-60 dB pour une dalle de béton de 30 cm,
+  rendant la réception impossible.
+\item
+  \textbf{Précision insuffisante pour la navigation autonome indoor} :
+  Même en extérieur dégagé, le GPS civil offre une précision de 5 à 10
+  mètres (95\% du temps). Les systèmes différentiels (DGPS, RTK-GPS)
+  atteignent une précision centimétrique, mais nécessitent une station
+  de référence fixe et une communication continue, incompatible avec les
+  environnements clos.
+\end{enumerate}
+
+Cette impossibilité technique a motivé le développement de nombreuses
+technologies alternatives de positionnement local (IPS - Indoor
+Positioning Systems, RTLS - Real-Time Locating Systems) (Zafari et al.,
+2019; Brena et al., 2017). Le choix d'un système de positionnement
+intérieur résulte d'un compromis entre des critères antagonistes. Le
+tableau suivant synthétise les gammes de performances disponibles et les
+exigences du cahier des charges pour l'application de terrassement
+autonome indoor :
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+\begin{minipage}[b]{0.10\columnwidth}\raggedright
+Critère\strut
+\end{minipage} & \begin{minipage}[b]{0.47\columnwidth}\raggedright
+Gamme disponible (technologies existantes)\strut
+\end{minipage} & \begin{minipage}[b]{0.34\columnwidth}\raggedright
+Cahier des charges application\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Précision}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+0.1 mm (motion capture) à 15 m (RSSI-WiFi)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{\textless{} 5 cm} (navigation passages étroits)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Fréquence}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+1 Hz (balayage séquentiel) à 400 Hz (motion capture)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{$\geq$ 50 Hz} (stabilité boucle contrôle)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Coût infrastructure}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+100 € (balises BLE) à 50 k€+ (LiDAR multi-capteurs)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{\textless{} 10 k€} (déploiement multi-sites)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Robustesse}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Faible (optique) à excellente (radio/ultrasons)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{Excellente} (poussière, vibrations 5-15 Hz, -10 à +50°C)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Safety-critical}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Non (probabiliste) à Oui (déterministe)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{Oui} (présence humaine, certification)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Portée}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+5 m (optique) à 300 m (radio longue portée)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{30+ m} (zones industrielles)\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.10\columnwidth}\raggedright
+\textbf{Estimation vitesse}\strut
+\end{minipage} & \begin{minipage}[t]{0.47\columnwidth}\raggedright
+Non (position seule) à Oui (fusion capteurs)\strut
+\end{minipage} & \begin{minipage}[t]{0.34\columnwidth}\raggedright
+\textbf{Oui} (lois de commande prédictive)\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+La section suivante analyse les technologies candidates à l'aune de ces
+critères.
+
+\hypertarget{analyse-comparative-des-technologies-de-localisation-indoor}{%
+\subsubsection{3.2 Analyse comparative des technologies de localisation
+indoor}\label{analyse-comparative-des-technologies-de-localisation-indoor}}
+
+Les technologies de localisation indoor ont connu un développement
+important ces dernières années, offrant diverses approches pour pallier
+l'absence de signaux GNSS (Zafari et al., 2019). Une revue exhaustive de
+l'évolution des technologies de positionnement indoor (Brena et al.,
+2017) montre que le choix optimal dépend fortement de l'application
+visée. Cette section analyse les principales technologies candidates
+pour le terrassement autonome.
+
+\hypertarget{comparaison-synthuxe9tique}{%
+\paragraph{3.2.1 Comparaison
+synthétique}\label{comparaison-synthuxe9tique}}
+
+\begin{figure}
+\centering
+\includegraphics{images/diagram_1.png}
+\caption{Arbre de décision - Comparaison des technologies de
+localisation indoor}
+\end{figure}
+
+\emph{Arbre de décision - Comparaison des technologies de localisation
+indoor}
+
+\textbf{Tableau comparatif des technologies}
+
+\begin{longtable}[]{@{}lllllll@{}}
+\toprule
+\begin{minipage}[b]{0.12\columnwidth}\raggedright
+Technologie\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedright
+Précision\strut
+\end{minipage} & \begin{minipage}[b]{0.10\columnwidth}\raggedright
+Fréquence\strut
+\end{minipage} & \begin{minipage}[b]{0.05\columnwidth}\raggedright
+Coût\strut
+\end{minipage} & \begin{minipage}[b]{0.21\columnwidth}\raggedright
+Robustesse industrielle\strut
+\end{minipage} & \begin{minipage}[b]{0.15\columnwidth}\raggedright
+Safety-critical\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+Verdict\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+\textbf{RSSI (BLE, WiFi)}\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+3-15 m\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+1-10 Hz\strut
+\end{minipage} & \begin{minipage}[t]{0.05\columnwidth}\raggedright
+Faible\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Moyenne\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedright
+Non\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Éliminé\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+\textbf{LiDAR SLAM}\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+1-5 cm\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+10-40 Hz\strut
+\end{minipage} & \begin{minipage}[t]{0.05\columnwidth}\raggedright
+Élevé\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Faible (poussière)\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedright
+Non (probabiliste)\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Éliminé\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+\textbf{UWB}\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+10-30 cm\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+10-50 Hz\strut
+\end{minipage} & \begin{minipage}[t]{0.05\columnwidth}\raggedright
+Moyen\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Bonne\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedright
+Oui\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Insuffisant\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+\textbf{IMU seule}\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+Dérive\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+100 Hz\strut
+\end{minipage} & \begin{minipage}[t]{0.05\columnwidth}\raggedright
+Faible\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Bonne\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedright
+Non\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Éliminé\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.12\columnwidth}\raggedright
+\textbf{Ultrasons (Marvelmind)}\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+±2 cm\strut
+\end{minipage} & \begin{minipage}[t]{0.10\columnwidth}\raggedright
+5-10 Hz\strut
+\end{minipage} & \begin{minipage}[t]{0.05\columnwidth}\raggedright
+Moyen\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Excellente\strut
+\end{minipage} & \begin{minipage}[t]{0.15\columnwidth}\raggedright
+Oui\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\textbf{Sélectionné}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Le tableau comparatif ci-dessus montre que seules deux technologies
+atteignent la précision centimétrique requise : LiDAR SLAM (1-5 cm) et
+ultrasons Marvelmind (±2 cm). Les autres technologies (RSSI, UWB) sont
+éliminées pour précision insuffisante, et l'IMU seule est impossible en
+autonome (dérive quadratique). Le LiDAR SLAM, bien que précis, est
+éliminé pour sa sensibilité à la poussière (environnement industriel) et
+son comportement probabiliste pas recomander en safety-critical. Cette
+analyse comparative est cohérente avec les conclusions des études de
+référence sur les systèmes de localisation indoor (Zafari et al., 2019;
+Brena et al., 2017), qui identifient les ultrasons comme une technologie
+prometteuse pour les environnements industriels contraints.
+
+\hypertarget{systuxe8me-de-localisation-ultrason-marvelmind}{%
+\paragraph{3.2.2 Système de localisation ultrason
+Marvelmind}\label{systuxe8me-de-localisation-ultrason-marvelmind}}
+
+\textbf{Principe de fonctionnement}
+
+Le système Marvelmind repose sur la mesure du temps de vol d'ondes
+ultrasonores (25 kHz) entre des \textbf{beacons fixes} (balises
+stationnaires à positions connues) et des \textbf{hedges mobiles}
+(balises embarquées sur l'engin). Le système fonctionne en \textbf{mode
+non-inverse} : le hedge mobile émet séquentiellement des impulsions
+ultrasonores, les beacons stationnaires mesurent les temps de vol, puis
+calculent la position 3D (x, y, z) du hedge par trilatération avec une
+précision de ±2 cm.
+
+\textbf{Composants du système} : - \textbf{Beacons stationnaires} :
+Reçoivent les impulsions ultrasonores émises par le hedge, mesurent les
+temps de vol - \textbf{Hedge mobile} : Émet séquentiellement des
+impulsions ultrasonores (25 kHz), intègre une IMU (100 Hz) -
+\textbf{Modem coordinateur} : Synchronise l'ensemble du système, calcule
+la position par trilatération, et gère la communication radio (868 MHz)
+
+\textbf{Architecture pour grandes zones : système de submaps}
+
+Pour couvrir des surfaces importantes (\textgreater{} 30m × 30m),
+Marvelmind utilise un système de \textbf{submaps} (sous-cartes) avec
+zones de service et zones de transfert :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Submaps} : Groupe de 3-4 beacons stationnaires couvrant
+  jusqu'à 30m × 30m (\textasciitilde1000 m²). Chaque submap constitue
+  une zone de localisation autonome.
+\item
+  \textbf{Zones de service} : Zones géographiques où une submap donnée
+  est responsable de la localisation. Sans zones de service définies, le
+  système peut recevoir des estimations contradictoires de multiples
+  submaps.
+\item
+  \textbf{Zones de transfert (handover zones)} : Zones de chevauchement
+  entre deux submaps adjacentes (typiquement 2-5 mètres de largeur)
+  permettant une transition lisse. Le hedge reçoit 2-6 mises à jour de
+  l'ancienne submap et 2-6 de la nouvelle submap pendant le passage.
+\end{enumerate}
+
+Le système Marvelmind supporte jusqu'à 250 beacons et 250 submaps par
+installation, permettant de couvrir plusieurs dizaines de milliers de
+m². Cette architecture modulaire est indispensable pour les grandes
+installations industrielles (fonderies, entrepôts).
+
+\textbf{Justification du choix}
+
+L'analyse multicritère fait émerger \textbf{Marvelmind comme la seule
+technologie satisfaisant simultanément} : 1. Précision centimétrique (±2
+cm) 2. Comportement déterministe (safety-critical) 3. Robustesse aux
+interférences EM (environnement industriel) 4. Coût acceptable pour
+déploiement multi-sites (\textless{} 10 k€) 5. Architecture scalable
+(système de submaps pour grandes zones)
+
+\textbf{Limitations identifiées et solutions} : - Fréquence limitée
+(5-10 Hz) → Résolu par fusion IMU - Pas d'estimation de vitesse → Résolu
+par EKF - Outliers par obstruction LOS → Résolu par rejet d'outliers
+dans EKF - Changements de submap → Résolu par continuité de l'EKF et
+zones de transfert
+
+\textbf{Références} : - Marvelmind Robotics (2024). \emph{Indoor
+Navigation System - User Manual}.
+https://marvelmind.com/pics/marvelmind\_navigation\_system\_manual.pdf -
+Marvelmind Robotics (2024). \emph{How to build large indoor positioning
+systems}. Technical documentation.
+
+\hypertarget{fusion-de-capteurs-uxe9tat-de-lart-et-choix-muxe9thodologiques}{%
+\subsubsection{3.3 Fusion de capteurs : État de l'art et choix
+méthodologiques}\label{fusion-de-capteurs-uxe9tat-de-lart-et-choix-muxe9thodologiques}}
+
+Pour pallier les limitations de Marvelmind, une fusion avec l'IMU
+intégrée au hedge est indispensable. La fusion de capteurs pour la
+localisation robotique est un domaine mature avec des fondements
+théoriques solides (Thrun et al., 2005; Bar-Shalom et al., 2001).
+
+\hypertarget{approches-de-fusion-considuxe9ruxe9es}{%
+\paragraph{3.3.1 Approches de fusion
+considérées}\label{approches-de-fusion-considuxe9ruxe9es}}
+
+\begin{figure}
+\centering
+\includegraphics{images/diagram_2.png}
+\caption{Arbre de décision - Approches de fusion capteurs considérées}
+\end{figure}
+
+\emph{Arbre de décision - Approches de fusion capteurs considérées}
+
+\textbf{Dead Reckoning (extrapolation simple)} - Intégration IMU entre
+deux positions Marvelmind - Limitations : Dérive quadratique, pas de
+pondération optimale, gestion naïve des outliers - Verdict : Insuffisant
+
+\textbf{Filtre complémentaire} - Filtrage fréquentiel (passe-haut IMU +
+passe-bas Marvelmind) - Limitations : Pas d'estimation de vitesse,
+réglage empirique, pas de gestion probabiliste - Verdict : Insuffisant
+
+\textbf{Filtre de Kalman étendu (EKF)} - Fusion optimale au sens de
+l'erreur quadratique minimale (Bar-Shalom et al., 2001) - Avantages :
+Estimation position + vitesse, gestion probabiliste des outliers,
+quantification de l'incertitude - Verdict : \textbf{Sélectionné}
+(méthode de référence en robotique mobile, Thrun et al., 2005)
+
+\hypertarget{principe-du-filtre-de-kalman-uxe9tendu-ekf}{%
+\paragraph{3.3.2 Principe du filtre de Kalman étendu
+(EKF)}\label{principe-du-filtre-de-kalman-uxe9tendu-ekf}}
+
+Le filtre de Kalman, introduit dans les années 1960 et étendu aux
+systèmes non-linéaires (Welch \& Bishop, 2006), est devenu la méthode de
+référence pour la localisation probabiliste en robotique mobile (Thrun
+et al., 2005). Le filtre estime l'état du système (position, vitesse,
+orientation) en combinant de manière optimale :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Prédiction} (100 Hz) : Utilisation des mesures IMU pour
+  prédire l'état futur selon le modèle de dynamique du véhicule
+\item
+  \textbf{Correction} (5-10 Hz) : Lorsqu'une mesure Marvelmind arrive,
+  calcul de l'innovation (écart mesure - prédiction) et correction
+  optimale de l'état
+\end{enumerate}
+
+\textbf{Modèle d'état utilisé} (8 dimensions) : - Position 2D : (x, y) -
+Vitesse 2D : ($v_x$, $v_y$) - Orientation : yaw ($\theta$) - Biais IMU : (bias\_a$_x$,
+bias\_a$_y$, bias\_gyro) dans le repère du véhicule (body frame)
+
+\begin{figure}
+\centering
+\includegraphics{images/diagram_3.png}
+\caption{Architecture du filtre de Kalman étendu (EKF) pour fusion
+Marvelmind + IMU}
+\end{figure}
+
+\emph{Architecture du filtre de Kalman étendu (EKF) pour fusion
+Marvelmind + IMU}
+
+\textbf{Avantages de l'EKF pour notre application} : - Sortie 100 Hz (vs
+5-10 Hz Marvelmind seul) - Estimation de vitesse lisse et précise -
+Rejet automatique des outliers (test de Mahalanobis, Bar-Shalom et al.,
+2001) - Continuité lors de changements de zone - Fusion optimale au sens
+du maximum de vraisemblance sous hypothèses gaussiennes (Welch \&
+Bishop, 2006)
+
+\hypertarget{conclusion-de-luxe9tat-de-lart}{%
+\subsubsection{3.4 Conclusion de l'état de
+l'art}\label{conclusion-de-luxe9tat-de-lart}}
+
+L'analyse comparative a permis de définir l'architecture système retenue
+:
+
+\textbf{Capteurs} : - Positions ultrason Marvelmind (5-10 Hz, ±2 cm) -
+IMU intégrée au hedge Marvelmind (100 Hz)
+
+\textbf{Algorithme} : - EKF à 8 états (position, vitesse, orientation,
+biais inertiels)
+
+\textbf{Sortie} : - Estimation de position et vitesse à 100 Hz avec
+précision centimétrique
+
+La mise en œuvre pratique de ce système fait l'objet des sections
+suivantes.
+
+\textbf{Transition} : L'architecture système étant définie par l'état de
+l'art, sa mise en œuvre nécessite un ensemble de matériels et d'outils
+adaptés. La section suivante présente les capteurs, ordinateurs
+embarqués, logiciels et équipements de fabrication qui ont constitué
+l'infrastructure technique du stage.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{pruxe9sentation-du-matuxe9riel-et-des-outils}{%
+\subsection{4. Présentation du matériel et des
+outils}\label{pruxe9sentation-du-matuxe9riel-et-des-outils}}
+
+Cette section présente le matériel hardware et les outils software que
+j'ai utilisés tout au long du stage, constituant une base indispensable
+pour la suite du projet.
+
+\hypertarget{matuxe9riel-hardware}{%
+\subsubsection{4.1 Matériel hardware}\label{matuxe9riel-hardware}}
+
+\hypertarget{sbg-systems-ellipse---systuxe8me-de-ruxe9fuxe9rence-gps-rtk}{%
+\paragraph{4.1.1 SBG Systems Ellipse - Système de référence GPS
+RTK}\label{sbg-systems-ellipse---systuxe8me-de-ruxe9fuxe9rence-gps-rtk}}
+
+Le \textbf{SBG Ellipse} est le système de localisation actuellement
+embarqué sur tous les engins autonomes d'HERACLES pour les opérations
+outdoor.
+
+\textbf{Caractéristiques} : - \textbf{GPS RTK (Real-Time Kinematic)} :
+Précision centimétrique (±2 cm) en position absolue - \textbf{IMU de
+haute qualité} : Centrale inertielle intégrée avec accéléromètres et
+gyroscopes - \textbf{Fréquence} : 100 Hz pour l'IMU, 50 Hz pour la
+position GPS corrigée - \textbf{Sortie} : Position 3D (x, y, z), vitesse
+3D, orientation (roll, pitch, yaw)
+
+\textbf{Rôle dans le projet} : - \textbf{Référence de vérité terrain}
+pour valider la précision du système Marvelmind lors des tests outdoor -
+\textbf{Limitation} : Inopérant en indoor (pas de signal GPS), d'où la
+nécessité de développer une alternative
+
+{[}TODO: Ajouter photo du SBG Ellipse installé sur machine{]}
+
+\hypertarget{systuxe8me-de-positionnement-marvelmind}{%
+\paragraph{4.1.2 Système de positionnement
+Marvelmind}\label{systuxe8me-de-positionnement-marvelmind}}
+
+Le \textbf{système Marvelmind} (version V5) est au cœur de la solution
+de localisation indoor développée durant ce stage.
+
+\textbf{Composants} : - \textbf{Beacons fixes} : Balises fixes à
+installer en hauteur (plafond, structures) dont les positions sont
+connues avec précision - \textbf{Hedge mobile} : Balise mobile embarquée
+sur l'engin, équipée d'une \textbf{IMU intégrée Marvelmind} (100 Hz) -
+\textbf{Modem coordinateur} : Unité de communication et de contrôle du
+système
+
+\textbf{Principe de fonctionnement} : - Le hedge mobile émet
+séquentiellement des ondes ultrasonores (25 kHz) - Les beacons
+stationnaires reçoivent ces ondes et mesurent les temps de vol - Le
+modem coordinateur calcule la position 3D (x, y, z) du hedge par
+trilatération (minimum 3 beacons) - Précision annoncée : ±2 cm
+
+\textbf{Architecture utilisée} : Mode \textbf{non-inverse} (hedge mobile
+émet, beacons stationnaires écoutent), adapté à un seul engin mobile par
+zone
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-2.png}
+\end{center}
+
+\emph{Figure 3.1 : Exemple de submap Marvelmind couvrant une zone de 20m
+× 20m. Les beacons stationnaires (points bleus) sont positionnés aux
+coins de la zone, permettant une localisation précise du hedge mobile
+(point rouge) par trilatération.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-3.png}
+\end{center}
+
+\emph{Figure 3.2 : Super-beacon industriel Marvelmind. Cette balise
+stationnaire offre des fonctionnalités avancées incluant
+l'auto-calibration par mesure ultrasonore inter-beacons.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-4.png}
+\end{center}
+
+\emph{Figure 3.3 : Beacon Rx-only industriel Marvelmind. Version
+simplifiée ne disposant pas de l'auto-calibration, utilisée lors des
+premières expérimentations.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/Screenshot from 2025-11-17 10-50-20.png}
+\end{center}
+
+\emph{Figure 3.4 : Architecture multi-submaps Marvelmind pour grandes
+zones. Chaque submap (zone colorée) couvre environ 30m × 30m avec 3-4
+beacons. Les zones de transfert (overlaps) permettent la transition
+lisse entre submaps.}
+
+\hypertarget{jetson-orin---calculateur-embarquuxe9}{%
+\paragraph{4.1.3 Jetson Orin - Calculateur
+embarqué}\label{jetson-orin---calculateur-embarquuxe9}}
+
+Le \textbf{NVIDIA Jetson Orin} est l'ordinateur embarqué sur les engins
+HERACLES qui exécute la pile logicielle temps réel.
+
+\textbf{Caractéristiques} : - Processeur ARM multicœur - GPU NVIDIA pour
+calculs parallèles (futurs algorithmes de vision) - Connectivité : USB,
+Ethernet, série (communication avec capteurs) - OS : Ubuntu 22.04 + ROS2
+Humble
+
+\textbf{Rôle} : Exécution de tous les nœuds ROS2 (drivers de capteurs,
+EKF, contrôle de la machine, supervision)
+
+\hypertarget{imprimante-3d-bambu-lab}{%
+\paragraph{4.1.4 Imprimante 3D Bambu
+Lab}\label{imprimante-3d-bambu-lab}}
+
+L'imprimante 3D \textbf{Bambu Lab} disponible au dépôt a été utilisée
+pour fabriquer rapidement des pièces mécaniques.
+
+\textbf{Applications} : - Supports pour fixer les hedges Marvelmind sur
+l'engin - Adaptateurs mécaniques pour les bras magiques de caméra -
+Pièces de test et prototypes
+
+\textbf{Avantage} : Itération rapide sur les designs (conception FreeCAD
+→ impression → test → modification)
+
+\hypertarget{infrastructure-de-fixation-supports-magnuxe9tiques}{%
+\paragraph{4.1.5 Infrastructure de fixation : supports
+magnétiques}\label{infrastructure-de-fixation-supports-magnuxe9tiques}}
+
+Pour les tests en laboratoire et le déploiement sur site, j'ai utilisé
+des \textbf{supports magnétiques} : - Aimants puissants permettant de
+fixer les beacons sur structures métalliques (plafond, poutres, mâts) -
+Avantage : Installation/désinstallation rapide sans perçage
+
+\hypertarget{outils-software}{%
+\subsubsection{4.2 Outils software}\label{outils-software}}
+
+\hypertarget{ros2-robot-operating-system-2}{%
+\paragraph{4.2.1 ROS2 (Robot Operating System
+2)}\label{ros2-robot-operating-system-2}}
+
+\textbf{ROS2 Humble} est le middleware robotique utilisé chez HERACLES
+pour toute la pile logicielle.
+
+\textbf{Concepts clés} : - \textbf{Nœuds} : Processus indépendants
+exécutant une fonction spécifique (driver de capteur, algorithme de
+contrôle, etc.) - \textbf{Topics} : Canaux de communication
+publish/subscribe entre nœuds (ex: \texttt{/marvelmind/position},
+\texttt{/imu/data}) - \textbf{Messages} : Structures de données
+échangées (ex: \texttt{geometry\_msgs/PoseStamped} pour une position
+horodatée) - \textbf{Bags (rosbags)} : Enregistrements de tous les
+messages échangés pour rejeu et analyse ultérieure
+
+\textbf{Utilisation dans le projet} : - Développement de nœuds ROS2 pour
+intégrer les données Marvelmind dans la pile logicielle - Enregistrement
+systématique de rosbags pour l'optimisation - Communication entre l'EKF
+et le système de contrôle de la machine
+
+\hypertarget{plotjuggler---visualisation-temps-ruxe9el}{%
+\paragraph{4.2.2 PlotJuggler - Visualisation temps
+réel}\label{plotjuggler---visualisation-temps-ruxe9el}}
+
+\textbf{PlotJuggler} est un outil de visualisation de données ROS2 en
+temps réel, essentiel pour le debugging.
+
+\textbf{Fonctionnalités} : - Affichage de multiples signaux
+simultanément (position x, y, vitesse, erreur, etc.) - Zoom, pan,
+mesures sur les courbes - Lecture de rosbags avec contrôle temporel
+(pause, avance rapide, retour) - Export de données pour analyse externe
+
+\textbf{Utilisation} : Diagnostic des problèmes (outliers, sauts de
+position, dérive de l'EKF), validation visuelle de la qualité des
+données
+
+\hypertarget{freecad---conception-muxe9canique}{%
+\paragraph{4.2.3 FreeCAD - Conception
+mécanique}\label{freecad---conception-muxe9canique}}
+
+\textbf{FreeCAD} est un logiciel de CAO (Conception Assistée par
+Ordinateur) open-source utilisé pour concevoir les pièces mécaniques.
+
+\textbf{Réalisations} : - Supports pour hedges Marvelmind - Adaptateurs
+pour fixation magnétique - Pièces d'interface mécanique
+
+\textbf{Workflow} : Modélisation 3D → Export STL → Impression 3D Bambu
+Lab → Test et itération
+
+\textbf{Transition} : L'infrastructure matérielle et logicielle étant
+présentée, la section suivante détaille la démarche expérimentale qui a
+permis de valider le système Marvelmind dans des conditions
+progressivement plus réalistes, depuis les premiers tests en laboratoire
+jusqu'au développement du filtre de Kalman étendu nécessaire pour
+atteindre les performances requises.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{conception-et-expuxe9rimentations}{%
+\subsection{5. Conception et
+expérimentations}\label{conception-et-expuxe9rimentations}}
+
+Cette section présente la démarche expérimentale menée pour développer
+et valider le système de localisation indoor. Les expérimentations se
+sont déroulées principalement au dépôt d'HERACLES selon une approche
+itérative : tests manuels d'abord, puis intégration progressive sur
+plateforme mobile. Chaque expérimentation a permis d'identifier des
+contraintes techniques et d'orienter les choix de conception.
+
+\hypertarget{duxe9marche-expuxe9rimentale}{%
+\subsubsection{5.1 Démarche
+expérimentale}\label{duxe9marche-expuxe9rimentale}}
+
+\textbf{Méthodologie adoptée} : Approche incrémentale par validation
+expérimentale systématique. Chaque hypothèse technique a été testée
+avant intégration au système final.
+
+\textbf{Matériel utilisé} : Les premières expérimentations (sections 5.2
+et 5.3) ont été réalisées avec des balises \textbf{Rx-only
+industrielles} ne disposant pas de la fonction d'auto-calibration. Suite
+aux résultats encourageants, le système a été migré vers des
+\textbf{super-beacons industriels} Marvelmind offrant l'auto-calibration
+et des fonctionnalités avancées pour les sections suivantes.
+
+\textbf{Phases d'expérimentation} : 1. Validation du fonctionnement de
+base et identification des contraintes matérielles (ligne de vue) 2.
+Validation de l'auto-calibration en environnement contrôlé 3. Validation
+du passage entre zones multiples (architecture submaps) 4. Développement
+du système double balise pour l'estimation complète de la pose (position
++ orientation à 8 Hz) 5. Tentative de montée en fréquence via le mode
+Real-Time Player de Marvelmind (échec : latence) 6. Développement d'un
+filtre de Kalman étendu pour fusion multi-capteurs haute fréquence
+
+\textbf{Infrastructure de test en laboratoire} : Pour tous les tests en
+intérieur avant déploiement, les balises fixes (beacons) étaient
+alimentées par \textbf{batteries externes} dans leurs fixations,
+permettant un positionnement rapide par \textbf{aimantation sur les
+structures métalliques} du toit du dépôt. Cette infrastructure flexible
+a facilité les itérations rapides de configuration durant toute la phase
+expérimentale.
+
+\hypertarget{validation-du-fonctionnement-et-identification-de-la-contrainte-de-ligne-de-vue}{%
+\subsubsection{5.2 Validation du fonctionnement et identification de la
+contrainte de ligne de
+vue}\label{validation-du-fonctionnement-et-identification-de-la-contrainte-de-ligne-de-vue}}
+
+\textbf{Premiers tests en extérieur - Identification des contraintes
+matérielles}
+
+Les essais initiaux ont été menés en extérieur avec une configuration
+rudimentaire : - \textbf{Hauteur insuffisante} : balises fixées à 1-2 m
+du sol (vs 3-4 m recommandés) - \textbf{Orientation horizontale fixe} :
+absence de supports permettant d'orienter les balises, faces émettrices
+dirigées horizontalement - \textbf{Répartition géométrique non optimale}
+: disposition irrégulière des balises - \textbf{Positionnement imprécis}
+: positions des balises mesurées approximativement
+
+\textbf{Résultats} : Données extrêmement bruitées avec sauts de
+plusieurs mètres, rendant le système inutilisable pour la localisation.
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 14.59.39.jpeg}
+\end{center}
+
+\emph{Figure 5.1 : Beacon Marvelmind installé en extérieur lors des
+premiers tests. Configuration initiale à hauteur insuffisante (1-2m)
+ayant mené à des données fortement bruitées.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-6.png}
+\end{center}
+
+\emph{Figure 5.2 : Interface de supervision Marvelmind montrant la
+position du hedge mobile (point rouge) et des beacons stationnaires
+(points bleus) en temps réel, avec visualisation des trajectoires.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-5.png}
+\end{center}
+
+\emph{Figure 5.3 : Vue aérienne de la disposition des beacons lors des
+tests extérieurs. La répartition géométrique irrégulière a contribué à
+une géométrie de trilatération défavorable.}
+
+\textbf{Analyse} : Trois causes principales identifiées : 1.
+\textbf{Perte de ligne de vue fréquente} due à la hauteur insuffisante
+(obstacles au niveau du sol) 2. \textbf{Géométrie de trilatération
+défavorable} (répartition inégale, mauvaises orientations) 3.
+\textbf{Erreurs de calibration} (positions de balises imprécises)
+
+\textbf{Transition vers l'intérieur - Validation du concept}
+
+Le transfert des tests en intérieur au dépôt HERACLES, avec installation
+des balises en hauteur (\textasciitilde2-3 m au-dessus du hedge) et
+répartition régulière, a permis une amélioration radicale : précision
+centimétrique confirmée en conditions nominales. À ce stade, les balises
+\textbf{Rx-only industrielles} étaient utilisées, avec positions fixes
+configurées manuellement.
+
+\textbf{Découverte de la contrainte critique} : L'apparition
+systématique d'outliers (mesures aberrantes) lors du passage d'obstacles
+entre balises et hedge (personne, machine) a révélé une
+\textbf{contrainte fondamentale : la ligne de vue directe ultrasonore}.
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-7.png}
+\end{center}
+
+\emph{Figure 5.4 : Beacon Rx-only industriel fixé au plafond du dépôt
+HERACLES. Installation en hauteur (\textasciitilde2-3m) permettant une
+ligne de vue dégagée et validation du concept en intérieur.}
+
+\textbf{Expérimentations systématiques sur l'obstruction}
+
+Pour quantifier cette contrainte, j'ai réalisé des tests d'obstruction
+volontaire (hedge fixe, obstruction séquentielle des balises par plaques
+de bois ou corps humain) :
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+Nombre de balises obstruées & Impact observé\tabularnewline
+\midrule
+\endhead
+1 balise & Dégradation minime si $\geq$3 balises restent
+visibles\tabularnewline
+2 balises & Outliers fréquents, dégradation marquée\tabularnewline
+3+ balises & Perte de localisation ou position aberrante\tabularnewline
+\bottomrule
+\end{longtable}
+
+\textbf{Observation complémentaire} : La qualité des \textbf{mesures
+inter-balises} (distances entre balises fixes) s'est révélée
+déterminante : plus ces mesures sont précises (ligne de vue dégagée
+entre balises, géométrie favorable), meilleure est la précision globale
+du système.
+
+\textbf{Implications pour le déploiement} : Ces résultats ont défini les
+règles de conception : (1) placement des balises en hauteur obligatoire,
+(2) redondance de n+1 ou n+2 balises pour tolérer les obstructions
+temporaires, (3) évitement des obstacles permanents dans la zone de
+travail, (4) géométrie optimale entre balises fixes, (5) \textbf{mesure
+précise des distances inter-balises} pour garantir la qualité de la
+calibration. Cette contrainte a conditionné toute la suite du projet.
+
+\hypertarget{validation-de-lauto-calibration-en-environnement-contruxf4luxe9}{%
+\subsubsection{5.3 Validation de l'auto-calibration en environnement
+contrôlé}\label{validation-de-lauto-calibration-en-environnement-contruxf4luxe9}}
+
+La précision du système Marvelmind dépend de la connaissance exacte des
+positions des balises fixes. Pour faciliter le déploiement, j'ai basculé
+vers des \textbf{super-beacons industriels} offrant la fonction
+d'auto-calibration.
+
+\textbf{Note sur la localisation 3D} : Bien que l'application de
+terrassement nécessite principalement la position 2D (x, y) au sol, le
+système Marvelmind fournit une \textbf{localisation 3D (x, y, z)}. Cette
+dimension verticale, même si non exploitée directement pour le contrôle,
+est indispensable au fonctionnement : une approche purement 2D
+supposerait une altitude z constante, hypothèse invalide en présence de
+variations de hauteur (terrain irrégulier, changements d'étage). La
+mesure 3D garantit la robustesse du système.
+
+\textbf{Principe de l'auto-calibration}
+
+Les super-beacons mesurent leurs distances mutuelles par ultrasons, puis
+un algorithme d'optimisation embarqué calcule leurs positions relatives.
+Avantage majeur : déploiement en quelques minutes sans instruments de
+mesure topographique.
+
+\textbf{Tests en laboratoire au dépôt}
+
+Configuration : Zone de \textbf{3m × 8m}, 4 super-beacons en hauteur
+(\textasciitilde2-3m au-dessus du hedge), trajectoires manuelles variées
+répétées. Balises alimentées par batteries externes dans leurs
+fixations, permettant un positionnement rapide par aimantation sur la
+structure métallique du toit.
+
+\textbf{Résultats} : Précision satisfaisante pour les tests en
+laboratoire, cohérence relative excellente, trajectoires reproductibles.
+Les quelques centimètres de dérive en position absolue observés étaient
+jugés acceptables pour l'application.
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-8.png}
+\end{center}
+
+\emph{Figure 5.5 : Graphique de trajectoire en intérieur montrant un
+outlier isolé (saut de position). Les tests en laboratoire avec
+auto-calibration ont révélé une précision satisfaisante malgré quelques
+outliers occasionnels.}
+
+\textbf{Contrainte identifiée mais acceptée} : L'algorithme
+d'auto-calibration nécessite de renseigner manuellement la
+\textbf{hauteur de chaque balise}. Ce point a été identifié comme
+potentiellement problématique mais considéré comme gérable sous
+l'hypothèse que les balises seraient installées sur un toit plat à
+équi-hauteur en conditions réelles. Cette supposition optimiste s'est
+révélée incorrecte lors du déploiement sur site (Section 7).
+
+\textbf{Décision à ce stade} : L'auto-calibration a été validée comme
+solution opérationnelle. Aucun besoin identifié de recourir à un
+positionnement géoréférencé coûteux et chronophage. Cette décision
+semblait justifiée dans l'environnement contrôlé du laboratoire.
+
+\textbf{Note rétrospective} : Cette conclusion s'est révélée prématurée.
+Lors du déploiement sur site réel avec zones plus grandes et conditions
+environnementales variables (Section 6.8), l'auto-calibration a montré
+ses limites, conduisant au développement d'une procédure de
+positionnement géoréférencé par \textbf{M. Faucon} (géomètre-topographe)
+avec télémètre laser et référentiel cc49.
+
+\hypertarget{gestion-des-transitions-multi-zones}{%
+\subsubsection{5.4 Gestion des transitions
+multi-zones}\label{gestion-des-transitions-multi-zones}}
+
+Pour couvrir de grandes surfaces (\textgreater{} 30m), le système
+Marvelmind utilise une architecture de \textbf{submaps} (sous-cartes) :
+plusieurs groupes de balises adjacentes avec zones de recouvrement. Le
+hedge doit pouvoir passer d'une zone à l'autre sans saut de position.
+
+\textbf{Tests en laboratoire} : Configuration de deux zones adjacentes
+(4 balises chacune) avec recouvrement de 3-5 mètres. Trajectoires
+manuelles traversant la frontière, analyse de la continuité de la
+position estimée.
+
+\textbf{Résultats} : Transitions globalement satisfaisantes grâce aux
+zones de recouvrement (le hedge reçoit simultanément des mesures des
+deux zones). La continuité de la position estimée est préservée dans la
+majorité des cas. La calibration relative entre zones, bien que
+nécessitant de la précision, n'a pas posé de difficulté majeure dans
+l'environnement contrôlé du laboratoire.
+
+\textbf{Note sur les sauts résiduels} : Quelques rares sauts de position
+(quelques centimètres) ont été observés lors des transitions,
+probablement dus à de légères incohérences de calibration inter-zones.
+Ces sauts seront ultérieurement lissés par le post-traitement de l'EKF
+(Section 5.7) grâce à sa continuité temporelle.
+
+\textbf{Conclusion} : La gestion multi-zones a été validée comme
+fonctionnelle à ce stade. Les défis de calibration inter-zones
+mentionnés dans la littérature se sont confirmés en conditions réelles
+lors du déploiement sur site (Section 7), mais de manière gérable.
+
+\hypertarget{estimation-de-lorientation-par-systuxe8me-double-balise}{%
+\subsubsection{5.5 Estimation de l'orientation par système double
+balise}\label{estimation-de-lorientation-par-systuxe8me-double-balise}}
+
+\textbf{Problématique} : Le système Marvelmind fournit la position 3D
+(x, y, z) de la balise mobile mais pas l'orientation (cap $\theta$) de l'engin,
+pourtant indispensable pour la commande de trajectoire. L'IMU intégrée
+au hedge mesure la vitesse de rotation mais ne dispose pas de
+magnétomètre pour fournir un cap absolu.
+
+\textbf{Solution Marvelmind} : Le système Marvelmind propose une
+fonctionnalité de \textbf{double hedge} : deux balises mobiles
+solidaires permettent le calcul géométrique du cap. L'algorithme de
+calcul est intégré au système Marvelmind (pas de développement ROS2
+requis), mais le \textbf{montage mécanique doit être réalisé}.
+
+\textbf{Réalisation du support mécanique} : - Conception et fabrication
+d'un support rigide : barre en \textbf{extrusion aluminium de 1,5 m}
+assurant espacement fixe - Conception CAO (FreeCAD) et fabrication par
+impression 3D des \textbf{fixations} pour les deux hedges - Fixation des
+hedges aux extrémités de la barre via \textbf{supports imprimés 3D} et
+\textbf{T-nuts} - Alimentation embarquée par \textbf{power bank} pour
+l'autonomie du système mobile
+
+\textbf{Configuration logicielle} : - Activation du mode double hedge
+dans l'interface Marvelmind - Publication directe de la pose complète
+(x, y, z, $\theta$) par le système Marvelmind sur ROS2
+
+\textbf{Résultats} : Estimation d'orientation fonctionnelle à
+\textasciitilde8 Hz (fréquence Marvelmind), avec un bruit de quelques
+degrés dû au cumul des incertitudes de position sur les deux hedges.
+
+\textbf{Intégration au système final} : Le système double balise
+constitue la source d'orientation absolue du système et reste utilisé
+dans la solution déployée, en l'absence de magnétomètre.
+
+\textbf{Limitation critique identifiée} : À ce stade, nous disposons
+d'une \textbf{pose complète (position + orientation) à 8 Hz}. Cependant,
+cette fréquence s'est révélée \textbf{insuffisante pour la boucle de
+contrôle} de la machine, qui requiert typiquement 50-100 Hz pour une
+stabilité optimale. De plus, l'absence d'\textbf{estimation de vitesse}
+(indispensable pour les lois de commande prédictive) constitue un manque
+critique. Une solution pour augmenter la fréquence est nécessaire.
+
+\hypertarget{tentative-avec-le-mode-real-time-player-de-marvelmind}{%
+\subsubsection{5.6 Tentative avec le mode Real-Time Player de
+Marvelmind}\label{tentative-avec-le-mode-real-time-player-de-marvelmind}}
+
+\textbf{Contexte} : Face au problème de fréquence insuffisante (8 Hz),
+le système Marvelmind propose un mode ``Real-Time Player'' censé fournir
+une estimation à 100 Hz en fusionnant positions ultrason et IMU
+directement dans le hedge. Cette solution semblait idéale : augmentation
+de fréquence sans développement logiciel supplémentaire.
+
+\textbf{Espoir initial} : Ce mode promettait de résoudre simultanément
+les deux problèmes identifiés (fréquence et vitesse) sans avoir à
+développer un filtre de fusion complexe.
+
+\textbf{Tests réalisés} : Activation du mode, déplacements manuels
+variés, analyse temporelle des données de sortie ROS2.
+
+\textbf{Résultat décevant} : Bien que la fréquence de 100 Hz soit
+effective, un \textbf{retard de 3 à 5 secondes} a été mesuré entre le
+mouvement réel et la position estimée. L'erreur démarrait à
+\textasciitilde1 mètre puis convergeait lentement vers \textasciitilde2
+cm, suggérant un algorithme de lissage excessif.
+
+\textbf{Analyse d'impact} : Pour une machine se déplaçant à 2 m/s
+(vitesse typique de terrassement), un délai de 4 secondes correspond à 8
+mètres de trajet non contrôlé - totalement incompatible avec la
+navigation autonome sécurisée.
+
+\textbf{Conclusion} : Le mode Real-Time Player ne peut pas être utilisé.
+\textbf{La solution facile n'existe pas} : il faut développer un système
+de fusion propriétaire.
+
+\hypertarget{duxe9veloppement-dun-filtre-de-kalman-uxe9tendu-ekf-pour-la-fusion-multi-capteurs}{%
+\subsubsection{5.7 Développement d'un filtre de Kalman étendu (EKF) pour
+la fusion
+multi-capteurs}\label{duxe9veloppement-dun-filtre-de-kalman-uxe9tendu-ekf-pour-la-fusion-multi-capteurs}}
+
+\textbf{Contexte et nécessité} : Suite à l'échec du mode Real-Time
+Player (Section 5.6), le développement d'une solution de fusion
+multi-capteurs interne devient incontournable. L'état de l'art (Section
+3.3) a déjà éliminé les alternatives simplistes : le dead reckoning
+(dérive quadratique inacceptable) et le filtre complémentaire (pas
+d'estimation de vitesse, réglage empirique peu robuste).
+
+\textbf{Choix du filtre de Kalman étendu (EKF)} : Le filtre de Kalman
+étendu s'impose comme la solution de référence en robotique mobile,
+offrant : (1) fusion optimale au sens statistique, (2) estimation
+simultanée position + vitesse, (3) gestion probabiliste des outliers,
+(4) fréquence élevée (100 Hz), (5) maîtrise totale de l'implémentation
+(pas de boîte noire).
+
+\textbf{Objectif} : Résoudre simultanément les limitations identifiées :
+fréquence insuffisante (8 Hz → 100 Hz), absence d'estimation de vitesse,
+outliers non filtrés, continuité lors des changements de zone.
+
+\textbf{Démarche de développement itérative}
+
+Le développement de l'EKF a suivi une progression expérimentale par
+essais-erreurs :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Première tentative (accéléromètre + position)} : Fusion naïve
+  des accélérations IMU et positions Marvelmind. Échec : dérive
+  immédiate due à l'absence de recalage de l'accéléromètre du repère
+  capteur (body frame) vers le repère monde (world frame).
+\item
+  \textbf{Intégration de l'orientation} : Ajout du heading Marvelmind
+  (double hedge) pour permettre la transformation body→world.
+  Amélioration mais insuffisante : le heading seul ne permet pas de
+  compenser la gravité dans les mesures accéléromètriques.
+\item
+  \textbf{Ajout du gyroscope} : Intégration des vitesses angulaires IMU.
+  \textbf{Découverte clé} : le gyroscope permet d'estimer yaw, pitch et
+  roll, indispensables pour projeter le vecteur gravité et extraire les
+  accélérations réelles du véhicule. Compréhension approfondie de la
+  complémentarité gyroscope/accéléromètre.
+\item
+  \textbf{Rejet d'outliers hardcodé} : Implémentation d'un mécanisme de
+  rejet direct des mesures aberrantes (seuil sur l'innovation) en
+  parallèle du test de Mahalanobis standard.
+\end{enumerate}
+
+\textbf{Architecture finale développée}
+
+EKF à \textbf{8 états} fusionnant : - Positions 2D Marvelmind (8 Hz, ±2
+cm) - Mesures inertielles IMU (100 Hz : accélérations, vitesses
+angulaires) - Orientations double hedge (8 Hz)
+
+\textbf{Modèle d'état} : position (x, y), vitesse ($v_x$, $v_y$), orientation
+(yaw), biais inertiels (bias\_a$_x$, bias\_a$_y$, bias\_gyro) dans le body
+frame.
+
+\textbf{Composantes implémentées} : - Noyau mathématique (prédiction 100
+Hz, correction asynchrone) - Filtre complémentaire orientation
+gyroscope/double hedge - Rejet d'outliers (test de Mahalanobis + seuil
+direct hardcodé) - Interface ROS2 (topics, timestamps, publication pose
+filtrée)
+
+\textbf{Version initiale à la fin de la phase expérimentale}
+
+À ce stade, l'EKF développé était \textbf{fonctionnel mais simple} :
+seules les matrices de covariance \textbf{Q} (processus) et \textbf{R}
+(mesures) étaient paramétrables. Les autres composantes (filtre
+complémentaire, contraintes non-holonomes, aide centripète) n'étaient
+pas encore intégrées.
+
+\textbf{Validation fonctionnelle en laboratoire}
+
+Protocole : Enregistrement de trajectoires manuelles (ROS bags contenant
+IMU + Marvelmind à 100 Hz), rejeu offline, visualisation PlotJuggler.
+\textbf{Vérité terrain} : positions Marvelmind brutes (pas de GPS
+disponible en laboratoire).
+
+Résultats avec paramètres initiaux empiriques : - $\checkmark$ Fréquence 100 Hz
+atteinte - $\checkmark$ Estimation de vitesse fonctionnelle - \textbf{!} Précision limitée :
+erreur RMS de 20-30 cm
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-9.png}
+\end{center}
+
+\emph{Figure 5.6 : Comparaison EKF vs Marvelmind avec paramètres
+empiriques initiaux. Erreur RMS de 20-30 cm, montrant la nécessité
+d'optimiser les matrices de covariance Q et R.}
+
+\textbf{Première optimisation des paramètres Q et R avec Optuna}
+
+Pour améliorer la précision, j'ai réalisé une première optimisation
+ciblée sur les \textbf{matrices de covariance Q et R} uniquement (9
+paramètres, pas encore les 34 paramètres complets de la version finale).
+L'optimisation a été réalisée avec \textbf{Optuna} (optimisation
+bayésienne, algorithme TPE) sur les trajectoires manuelles enregistrées.
+
+Résultats après optimisation Q et R : - Réduction significative de
+l'erreur : \textbf{8 cm RMS} (vs 20-30 cm initialement) - Amélioration
+du rejet d'outliers - Estimation de vitesse plus stable
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/Screenshot from 2025-10-02 11-45-48.png}
+\end{center}
+
+\emph{Figure 5.7 : Comparaison EKF vs Marvelmind après optimisation
+Optuna des matrices Q et R. Erreur réduite à 8 cm RMS avec amélioration
+visible du rejet d'outliers.}
+
+\textbf{Limitation critique identifiée} : Ces résultats, bien
+qu'encourageants, ont été obtenus sur des \textbf{trajectoires
+manuelles} (déplacement du hedge à la main). Or, le comportement
+dynamique d'une machine de terrassement est \textbf{fondamentalement
+différent} : - Accélérations plus importantes et plus brusques -
+Trajectoires moins lisses (vibrations moteur, irrégularités terrain) -
+Vitesses différentes - Dynamique propre au véhicule (rayon de braquage,
+inertie)
+
+\textbf{Conséquence} : Les paramètres optimisés sur trajectoires
+manuelles risquent de ne pas être optimaux pour la machine réelle.
+\textbf{Il devient indispensable de passer au déploiement sur machine
+grandeur nature} pour acquérir des données représentatives et poursuivre
+l'optimisation en conditions réelles (Section 7).
+
+\textbf{Perspective pour la Section 6} : Après le déploiement sur
+machine réelle, la Section 6 décrit l'\textbf{optimisation poussée} :
+ajout progressif de 25 paramètres (contraintes non-holonomes, aide
+centripète, gains adaptatifs, seuils multiples) pour affiner le filtre,
+suivi d'une optimisation bayésienne exhaustive de tous ces paramètres
+sur données machine réelles.
+
+\hypertarget{bilan-de-la-phase-expuxe9rimentale}{%
+\subsubsection{5.8 Bilan de la phase
+expérimentale}\label{bilan-de-la-phase-expuxe9rimentale}}
+
+\textbf{Acquis techniques}
+
+Cette phase d'expérimentation a permis de construire progressivement le
+système de localisation indoor :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Contraintes identifiées} :
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Ligne de vue directe critique (hauteur, orientation, répartition
+    géométrique) - Section 5.2
+  \item
+    Qualité des mesures inter-balises déterminante - Section 5.2
+  \item
+    Auto-calibration validée en laboratoire (3m × 8m) mais avec
+    hypothèse de hauteurs égales - Section 5.3
+  \item
+    Fréquence 8 Hz insuffisante pour contrôle temps réel - Section 5.5
+  \item
+    Mode Real-Time Player inutilisable (latence 3-5s) - Section 5.6
+  \end{itemize}
+\item
+  \textbf{Solutions développées} :
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Passage des balises Rx-only vers super-beacons avec auto-calibration
+    (5.3)
+  \item
+    Architecture multi-zones validée (5.4)
+  \item
+    Système double hedge intégré Marvelmind : barre alu 1,5m, power bank
+    (5.5)
+  \item
+    EKF 8 états développé itérativement : compréhension gyro/acc,
+    compensation gravité (5.7)
+  \item
+    Infrastructure de test flexible : batteries, fixations magnétiques
+  \end{itemize}
+\item
+  \textbf{Décisions prises} : Auto-calibration retenue comme solution,
+  positionnement géoréférencé jugé non nécessaire à ce stade (décision
+  révisée en Section 6)
+\end{enumerate}
+
+\textbf{Compétences mobilisées}
+
+Cette phase a mis en œuvre les connaissances acquises durant ma
+formation : - \textbf{Fusion de capteurs} : développement EKF,
+compréhension des transformations de repères (body→world), compensation
+gravité - \textbf{Traitement du signal} : rejet d'outliers
+multi-niveaux, filtrage complémentaire - \textbf{Architecture
+logicielle} : ROS2, gestion asynchrone, timestamps - \textbf{Conception
+mécanique} : CAO, impression 3D, choix matériaux (extrusion alu) -
+\textbf{Méthode expérimentale} : approche itérative, validation
+progressive
+
+\textbf{Analyse des difficultés rencontrées et apprentissages}
+
+\textbf{Fréquence insuffisante (5.5)} : La pose complète à 8 Hz, bien
+que validée fonctionnellement, s'est révélée inadéquate pour les
+exigences de contrôle temps réel (50-100 Hz). Cette limitation a
+déclenché la recherche d'une solution de montée en fréquence.
+
+\textbf{Échec du mode Real-Time Player (5.6)} : La tentative d'utiliser
+une solution intégrée Marvelmind pour résoudre le problème de fréquence
+s'est soldée par un échec (latence 3-5s). \textbf{Leçon importante} :
+les solutions ``clés en main'' peuvent sembler attractives mais manquent
+parfois de transparence. Le développement interne, bien que plus
+chronophage, garantit le contrôle total sur les performances et
+l'absence de comportements non documentés.
+
+\textbf{Démarche itérative de l'EKF (5.7)} : Les échecs successifs (acc
+seul, heading seul) ont permis une compréhension profonde de la fusion
+inertielle et du rôle du gyroscope dans la compensation gravité.
+L'apprentissage ``à la dure'' (essais-erreurs) s'est révélé plus
+formateur qu'une implémentation directe de la solution théorique.
+
+\textbf{Optimisme sur l'auto-calibration (5.3)} : La validation en
+laboratoire (3m × 8m, hauteurs égales) a conduit à une confiance
+excessive. La supposition de conditions idéales en déploiement s'est
+révélée incorrecte (Section 6). \textbf{Leçon} : tester dans des
+conditions dégradées représentatives avant validation définitive.
+
+\textbf{Résultats finaux de la phase expérimentale}
+
+À ce stade, le système est fonctionnel avec : - EKF simple (Q et R
+optimisés via Optuna) - Précision de \textbf{8 cm RMS} en laboratoire
+sur trajectoires manuelles - Fréquence 100 Hz, estimation de vitesse
+opérationnelle
+
+\textbf{Limitation majeure} : Trajectoires manuelles non représentatives
+du comportement machine réelle (dynamique, vibrations, accélérations).
+\textbf{Nécessité de passer au déploiement sur machine grandeur nature}
+pour : 1. Acquérir des données représentatives 2. Valider le système en
+conditions réelles 3. Poursuivre l'optimisation avec données machine
+(Section 6)
+
+\textbf{Transition vers le déploiement} : La Section 6 présente le
+déploiement sur machine réelle, qui a permis d'acquérir les données
+nécessaires à l'optimisation finale. L'EKF développé en phase
+d'expérimentation a été affiné par l'ajout de 25 paramètres
+supplémentaires (portant le total à 34 paramètres), suivi d'une
+optimisation bayésienne exhaustive avec Optuna sur 5691 trials utilisant
+les données machine réelles, puis des tests comparatifs finaux validant
+la performance du système.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{duxe9ploiement-sur-machine-ruxe9elle-et-optimisation-finale}{%
+\subsection{6. Déploiement sur machine réelle et optimisation
+finale}\label{duxe9ploiement-sur-machine-ruxe9elle-et-optimisation-finale}}
+
+Cette section présente le déploiement du système sur un engin de
+terrassement grandeur nature, l'acquisition de données représentatives
+sur machine, l'optimisation finale de 34 paramètres EKF avec Optuna, et
+les tests comparatifs en conditions réelles.
+
+\hypertarget{site-de-duxe9ploiement-simulation-indoor-en-outdoor}{%
+\subsubsection{6.1 Site de déploiement : simulation indoor en
+outdoor}\label{site-de-duxe9ploiement-simulation-indoor-en-outdoor}}
+
+Le déploiement du système Marvelmind sur machine réelle nécessitait un
+environnement de test approprié. La principale contrainte était
+l'absence d'espace indoor au dépôt HERACLES avec une hauteur sous
+plafond suffisante pour installer les beacons à la hauteur idéale. Pour
+optimiser la géométrie de trilatération (angles favorables, réduction
+des zones d'ombre), les beacons doivent idéalement être placés à environ
+8 mètres du sol, soit environ 5 mètres au-dessus de la machine.
+
+Face à cette contrainte, j'ai décidé de réaliser les tests en outdoor au
+dépôt HERACLES. Cette solution présentait plusieurs avantages : pas de
+limitation de hauteur, pas de transport de machine nécessaire, et des
+itérations rapides grâce à la proximité de l'infrastructure de
+l'entreprise. La stratégie consistait à simuler un environnement indoor
+en outdoor en installant 8 beacons Marvelmind sur des madriers de 4
+mètres de hauteur, créant ainsi une ``zone indoor virtuelle'' d'environ
+12m × 20m.
+
+Le site choisi présentait un atout majeur : la présence d'un talus
+naturel avec environ 2 mètres de dénivelé. En implantant 4 madriers sur
+ce talus, les beacons se trouvaient positionnés à environ 6 mètres du
+sol de référence (4m de madrier + 2m de talus), approchant ainsi
+l'objectif de hauteur optimal de 8 mètres.
+
+\hypertarget{conception-et-installation-de-linfrastructure}{%
+\subsubsection{6.2 Conception et installation de
+l'infrastructure}\label{conception-et-installation-de-linfrastructure}}
+
+\hypertarget{architecture-muxe9canique-6-madriers-et-8-beacons}{%
+\paragraph{6.2.1 Architecture mécanique : 6 madriers et 8
+beacons}\label{architecture-muxe9canique-6-madriers-et-8-beacons}}
+
+L'infrastructure fixe repose sur 6 madriers en bois rectangulaire de 4
+mètres de hauteur, espacés d'environ 10 mètres les uns des autres. Ces
+madriers supportent 8 beacons stationnaires Marvelmind configurés pour
+former deux submaps couvrant la zone de test.
+
+La répartition altimétrique tire parti de la topographie du site : 4
+madriers ont été implantés sur le talus (terrain surélevé à environ 62m
+d'altitude), tandis que 2 madriers ont été positionnés sur le sol de
+référence (terrain bas à environ 60.7m d'altitude). Cette différence de
+hauteur d'environ 1.3 à 1.9 mètres reproduit les contraintes d'un
+bâtiment industriel indoor avec structures à hauteurs variables. Les
+madriers de 4 mètres placés sur le talus positionnent les beacons à
+environ 6 mètres du sol, tandis que ceux sur le terrain bas les
+positionnent à 4 mètres, offrant une géométrie de trilatération
+favorable.
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 15.00.36 (1).jpeg}
+\end{center}
+
+\emph{Figure 6.1 : Quatre des six madriers de 4m installés sur site avec
+leurs beacons Marvelmind. Les madriers sur le talus positionnent les
+beacons à \textasciitilde6m du sol, optimisant la géométrie de
+trilatération.}
+
+Les 8 beacons sont répartis de manière à assurer une couverture complète
+: 2 madriers portent chacun 2 beacons (offrant une redondance locale
+légère), tandis que les 4 autres madriers portent chacun un seul beacon.
+
+\hypertarget{fabrication-et-implantation}{%
+\paragraph{6.2.2 Fabrication et
+implantation}\label{fabrication-et-implantation}}
+
+Les 6 madriers en bois rectangulaire de 4 mètres ont été préparés avec
+des plaques de fer vissées à leur sommet, permettant la fixation
+magnétique des beacons. L'implantation au dépôt a été réalisée avec
+l'aide de M. Piron qui a conduit la pelleteuse hydraulique pour creuser
+les trous aux emplacements optimaux. Les madriers ont été positionnés
+avec un espacement d'environ 10 mètres, 4 sur le talus et 2 sur le sol
+de référence, puis stabilisés et mis à niveau.
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 15.00.36.jpeg}
+\end{center}
+
+\emph{Figure 6.2 : Détail d'un madrier avec beacon monté via le système
+de fixation orientable (magic arm + support 3D + aimant). La plaque
+métallique vissée au sommet permet la fixation magnétique rapide.}
+
+\hypertarget{systuxe8me-de-fixation-orientable-des-beacons}{%
+\paragraph{6.2.3 Système de fixation orientable des
+beacons}\label{systuxe8me-de-fixation-orientable-des-beacons}}
+
+La ligne de vue ultrasonore étant critique pour la précision du système
+Marvelmind, les beacons doivent pouvoir être orientés finement après
+installation. J'ai donc développé un système de fixation rapide et
+orientable composé de trois éléments : des supports imprimés en 3D
+(conçus avec FreeCAD et fabriqués sur Bambu Lab) servant d'interface
+mécanique entre le beacon et le magic arm, des magic arms équipés de 2
+ball joints permettant une orientation 3D libre, et de gros aimants
+assurant la fixation magnétique rapide sur les plaques de fer des
+madriers.
+
+Ce système présente plusieurs avantages opérationnels. L'installation et
+le retrait des beacons se font sans visserie grâce à l'aimantation,
+l'orientation peut être ajustée librement pour optimiser la ligne de vue
+ultrasonore, et les réglages sont facilement modifiables pendant les
+tests. L'installation en hauteur à 4 mètres a été réalisée avec une
+échelle, M. Le Floch assurant la sécurité lors de ces opérations.
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/Screenshot from 2025-09-11 15-41-43.png}
+\end{center}
+
+\emph{Figure 6.3 : Modèle CAO 3D du support beacon conçu sur FreeCAD.
+Interface mécanique optimisée pour fixation sur magic arm et orientation
+libre du beacon.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-10.png}
+\end{center}
+
+\emph{Figure 6.4 : Système de fixation complet assemblé : magic arm (2
+ball joints) + aimant + support imprimé 3D + beacon Marvelmind. Permet
+orientation 3D libre et installation/retrait rapide sans visserie.}
+
+\hypertarget{systuxe8me-uxe9lectrique-autonome}{%
+\paragraph{6.2.4 Système électrique
+autonome}\label{systuxe8me-uxe9lectrique-autonome}}
+
+Pour alimenter les 8 beacons stationnaires en autonomie, j'ai conçu une
+infrastructure électrique centralisée avec distribution parallèle
+permettant l'alimentation par batterie externe. Une boîte électrique a
+été installée sur chaque madrier, contenant un convertisseur AC-DC
+(220VAC → 5VDC) pour l'alimentation des beacons Marvelmind, une entrée
+AC provenant soit du madrier précédent soit de la batterie, une sortie
+AC pour le chaînage vers le madrier suivant, et 2 sorties DC pour les
+madriers équipés de 2 beacons (1 sortie seulement pour les autres).
+
+Tous les madriers sont connectés en parallèle AC via un câblage
+inter-madriers, avec une prise AC sur l'un d'eux pour la connexion à la
+batterie externe 220VAC. Cette architecture permet de distribuer le
+220VAC vers tous les madriers simultanément, la conversion AC→DC
+s'effectuant localement dans chaque boîte pour alimenter chaque beacon
+en 5VDC.
+
+Ce système offre plusieurs avantages : une autonomie totale grâce à
+l'alimentation par batterie externe sans besoin de réseau électrique,
+une installation rapide nécessitant une seule connexion pour alimenter
+l'ensemble du système, une fiabilité accrue car la conversion locale
+minimise les pertes en ligne, et une modularité facilitant l'ajout ou le
+retrait de madriers.
+
+\hypertarget{machine-et-instrumentation-embarquuxe9e}{%
+\subsubsection{6.3 Machine et instrumentation
+embarquée}\label{machine-et-instrumentation-embarquuxe9e}}
+
+\hypertarget{machine-de-test-caterpillar-953}{%
+\paragraph{6.3.1 Machine de test : Caterpillar
+953}\label{machine-de-test-caterpillar-953}}
+
+La machine utilisée pour les tests est une Caterpillar 953, une
+chargeuse sur chenilles (tracked loader). La chargeuse à pneus
+initialement prévue n'étant pas disponible, ce changement s'est révélé
+avantageux d'un point de vue géométrique mais a introduit un compromis
+sur le plan vibratoire. Les chenilles positionnent en effet la machine
+plus bas que ne l'auraient fait des pneus, et comme les madriers de 4
+mètres de hauteur représentaient le maximum installable, cette
+configuration basse améliore la géométrie de trilatération en créant des
+angles favorables vers les beacons en hauteur. En contrepartie, les
+chenilles génèrent davantage de vibrations que des pneus, ce qui
+pourrait théoriquement dégrader légèrement la qualité des mesures IMU.
+Une chargeuse à pneus offrirait donc potentiellement de meilleurs
+résultats en termes de précision EKF grâce à un profil vibratoire plus
+favorable.
+
+\hypertarget{installation-des-hedges-mobiles}{%
+\paragraph{6.3.2 Installation des hedges
+mobiles}\label{installation-des-hedges-mobiles}}
+
+Pour l'estimation de l'orientation (yaw), le système nécessite 2 hedges
+mobiles solidaires de la machine. J'ai installé ces 2 hedges espacés de
+1.5 mètre horizontalement sur le toit de la Cat 953, avec une fixation
+magnétique sur la surface métallique. L'alimentation 5V provient de
+l'électronique embarquée, M. Letourneur ayant fourni une sortie dédiée à
+cet effet. Un câble USB relie l'un des hedges au Jetson Orin pour
+assurer une communication haute fréquence.
+
+Un router Marvelmind a également été embarqué sur la machine pour
+coordonner les communications radio à 868 MHz et maintenir une distance
+optimale entre les hedges mobiles et les beacons stationnaires. Cette
+configuration permet d'obtenir la position 3D (x, y, z) et l'orientation
+(yaw) de la machine, avec une fréquence nominale d'environ 8 Hz
+initialement, avant l'optimisation des submaps décrite en Section 6.7.
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 15.00.34 (1).jpeg}
+\end{center}
+
+\emph{Figure 6.5 : Chargeuse Caterpillar 953 instrumentée dans la zone
+de test. Machine positionnée au centre de la zone couverte par les 8
+beacons Marvelmind installés sur les 6 madriers.}
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 14.59.29.jpeg}
+\end{center}
+
+\emph{Figure 6.6 : Détail des 2 hedges Marvelmind embarqués sur le toit
+de la Cat 953. Espacement de 1.5m permettant le calcul de l'orientation
+(yaw) par géométrie.}
+
+\hypertarget{architecture-multi-zones-2-submaps}{%
+\subsubsection{6.4 Architecture multi-zones : 2
+submaps}\label{architecture-multi-zones-2-submaps}}
+
+Les 8 beacons stationnaires ont été configurés pour former 2 submaps
+(sous-cartes) permettant de couvrir la zone de test d'environ 12m × 20m
+avec un recouvrement partiel. La première submap utilise 4 beacons
+couvrant une première zone, tandis que la seconde submap utilise 4
+beacons pour une zone adjacente avec recouvrement. Cette architecture
+multi-zones est recommandée pour couvrir des surfaces supérieures à
+environ 10m × 10m, qui représente la limite optimale d'une seule submap.
+Techniquement, une submap peut fonctionner jusqu'à environ 30 mètres,
+mais la précision et la fréquence de mise à jour se dégradent
+significativement au-delà de 10m. La gestion des transitions entre zones
+est assurée par l'EKF grâce à la continuité temporelle des mesures.
+
+\hypertarget{coordonnuxe9es-des-beacons-et-guxe9oruxe9fuxe9rencement}{%
+\subsubsection{6.5 Coordonnées des beacons et
+géoréférencement}\label{coordonnuxe9es-des-beacons-et-guxe9oruxe9fuxe9rencement}}
+
+Les 8 beacons stationnaires ont été positionnés avec \textbf{3 systèmes
+de coordonnées} complémentaires :
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.08\columnwidth}\raggedright
+Beacon\strut
+\end{minipage} & \begin{minipage}[b]{0.25\columnwidth}\raggedright
+\textbf{Marvelmind (local)}\strut
+\end{minipage} & \begin{minipage}[b]{0.19\columnwidth}\raggedright
+\textbf{CC49 (RGF93)}\strut
+\end{minipage} & \begin{minipage}[b]{0.20\columnwidth}\raggedright
+\textbf{UTM31 (WGS84)}\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Altitude (m)\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B1\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(0, 0, 0)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612343.174, 8199087.178)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412368, 5426543.13)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+60.713\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B2\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(0.634, -10.033, 1.35)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612343.808, 8199077.145)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412368.63, 5426533.1)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+62.063\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B3\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(10.338, -7.569, 1.442)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612353.512, 8199079.609)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412378.33, 5426535.56)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+62.155\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B4\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(9.354, 0.918, 1.573)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612352.528, 8199088.096)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412377.35, 5426544.05)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+62.286\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B5\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(9.333, 1.140, 1.602)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612352.507, 8199088.318)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412377.33, 5426544.27)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+62.315\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B6\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(-0.001, 0.409, -0.028)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612343.173, 8199087.587)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412368, 5426543.54)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+60.685\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B7\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(-2.032, 7.899, 0.174)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612341.142, 8199095.077)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412365.96, 5426551.02)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+60.887\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+B8\strut
+\end{minipage} & \begin{minipage}[t]{0.25\columnwidth}\raggedright
+(8.909, 9.707, 1.886)\strut
+\end{minipage} & \begin{minipage}[t]{0.19\columnwidth}\raggedright
+(1612352.083, 8199096.885)\strut
+\end{minipage} & \begin{minipage}[t]{0.20\columnwidth}\raggedright
+(412376.9, 5426552.83)\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+62.599\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-11.png}
+\end{center}
+
+\emph{Figure 6.7 : Carte de positionnement des 8 beacons avec
+visualisation 2D de la zone de test. Les deux submaps (4 beacons
+chacune) couvrent environ 12m × 20m avec zones de recouvrement pour
+transitions lissées.}
+
+Le tableau présente trois systèmes de coordonnées complémentaires. Le
+système Marvelmind (local) utilise un référentiel local avec B1 comme
+origine, directement exploité par le système Marvelmind. Les coordonnées
+CC49 (EPSG:3949) sont des coordonnées géoréférencées dans le système
+RGF93/CC49, fournies par M. Faucon, géomètre-topographe HERACLES. Enfin,
+les coordonnées UTM31 (EPSG:32631) résultent d'une conversion permettant
+la comparaison directe avec le GPS RTK du SBG Ellipse.
+
+La zone couverte s'étend sur environ 12 mètres en X et 20 mètres en Y,
+avec une différence d'altitude de 1.9 mètre entre le sol de référence et
+le talus. Les beacons B1, B6 et B7 sont positionnés au sol (altitudes
+60.7-60.9m), tandis que les beacons B2, B3, B4, B5 et B8 sont situés sur
+le talus (altitudes 62.0-62.6m).
+
+La conversion des coordonnées cc49 vers UTM31 est réalisée en temps réel
+via un nœud ROS2 Python utilisant la bibliothèque \texttt{pyproj}
+(Transformer EPSG:3949 → EPSG:32631), permettant ainsi la comparaison
+directe et continue avec les données GPS RTK.
+
+\hypertarget{phase-a---tests-avec-auto-calibration-uxe9chec}{%
+\subsubsection{6.6 Phase A - Tests avec auto-calibration
+(échec)}\label{phase-a---tests-avec-auto-calibration-uxe9chec}}
+
+\hypertarget{stratuxe9gie-initiale}{%
+\paragraph{6.6.1 Stratégie initiale}\label{stratuxe9gie-initiale}}
+
+\textbf{Décision} : Utiliser la fonction d'\textbf{auto-calibration} des
+super-beacons Marvelmind pour éviter une mesure topographique manuelle
+chronophage.
+
+\textbf{Principe rappelé} : Les beacons mesurent leurs distances
+mutuelles par ultrasons, puis un algorithme embarqué calcule leurs
+positions relatives.
+
+\textbf{Hypothèse initiale} : Tous les beacons sont à la même hauteur
+(toit plat en environnement indoor typique).
+
+\hypertarget{ruxe9alituxe9-terrain-et-probluxe8me-identifiuxe9}{%
+\paragraph{6.6.2 Réalité terrain et problème
+identifié}\label{ruxe9alituxe9-terrain-et-probluxe8me-identifiuxe9}}
+
+\textbf{Constat} : L'hypothèse de hauteurs égales a été
+\textbf{démentie} par la topographie du site : - 4 beacons sur talus à
+\textasciitilde62m d'altitude - 3 beacons sur sol de référence à
+\textasciitilde60.7m - \textbf{Différence : \textasciitilde1.3-1.9m}
+
+\textbf{Tentative de correction} : Avec l'aide de \textbf{M. Le Floch},
+utilisation d'une \textbf{lunette d'altimétrie} pour mesurer les
+différences de hauteur relatives entre beacons. Les hauteurs mesurées
+ont été entrées manuellement dans le système Marvelmind avant
+l'auto-calibration.
+
+\hypertarget{ruxe9sultats-de-lauto-calibration}{%
+\paragraph{6.6.3 Résultats de
+l'auto-calibration}\label{ruxe9sultats-de-lauto-calibration}}
+
+\textbf{Résultats} : - Positions calculées \textbf{imprécises} -
+\textbf{Grands sauts de position} (plusieurs dizaines de centimètres)
+lors des déplacements de la machine - Localisation \textbf{inutilisable}
+pour le contrôle autonome
+
+\textbf{Cause probable} : En environnement extérieur bruité (vent,
+température variable, réflexions sur le sol), les mesures inter-beacons
+ultrasonores sont moins fiables qu'en laboratoire contrôlé.
+L'incertitude géométrique augmente sur grandes zones (\textasciitilde12m
+× 20m).
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-12.png}
+\end{center}
+
+\emph{Figure 6.13 : Résultats de l'auto-calibration des beacons en
+extérieur. Le système présente des positions calculées imprécises avec
+de grands sauts de position lors des déplacements de la machine, rendant
+la localisation inutilisable pour le contrôle autonome. L'environnement
+extérieur bruité (vent, température variable, réflexions) rend les
+mesures inter-beacons ultrasonores moins fiables qu'en laboratoire
+contrôlé.}
+
+\hypertarget{tests-malgruxe9-tout}{%
+\paragraph{6.6.4 Tests malgré tout}\label{tests-malgruxe9-tout}}
+
+\textbf{Protocole} : Tests de \textbf{positionnement seulement} (pas de
+contrôle autonome), la machine étant conduite \textbf{manuellement par
+M. Derbal}.
+
+\textbf{Objectif} : Enregistrer des \textbf{rosbags} pour analyse
+ultérieure, même avec positionnement imprécis.
+
+\textbf{État de l'EKF} : À ce stade, l'\textbf{EKF n'était pas encore
+lancé} - seules les positions brutes Marvelmind étaient enregistrées.
+
+\textbf{Conclusion} : L'auto-calibration s'est révélée
+\textbf{insuffisante} pour un déploiement industriel sur site réel. Une
+intervention de M. Faucon (géomètre) est devenue nécessaire.
+
+\hypertarget{phase-b---guxe9oruxe9fuxe9rencement-cc49-et-duxe9couverte-submaps}{%
+\subsubsection{6.7 Phase B - Géoréférencement cc49 et découverte
+submaps}\label{phase-b---guxe9oruxe9fuxe9rencement-cc49-et-duxe9couverte-submaps}}
+
+\hypertarget{intervention-de-m.-faucon-et-coordonnuxe9es-cc49}{%
+\paragraph{6.7.1 Intervention de M. Faucon et coordonnées
+cc49}\label{intervention-de-m.-faucon-et-coordonnuxe9es-cc49}}
+
+Face à l'échec de l'auto-calibration, M. Faucon (géomètre-topographe) a
+fourni les coordonnées exactes des 8 beacons en RGF93/CC49 (EPSG:3949)
+(voir tableau Section 6.5). Le géoréférencement professionnel a permis
+de résoudre immédiatement les problèmes d'auto-calibration en
+fournissant des positions précises et fiables. En comparaison,
+l'auto-calibration présentait des erreurs de position de l'ordre de 10
+centimètres, générant les grands sauts observés lors des tests de la
+Phase A. Le géoréférencement offre également une comparabilité directe
+avec le GPS RTK grâce à la conversion cc49 → UTM31 (EPSG:32631),
+permettant d'exploiter le SBG Ellipse comme vérité terrain pour
+l'optimisation.
+
+
+\begin{center}
+\includegraphics[width=0.65\textwidth,keepaspectratio]{images/WhatsApp Image 2025-11-04 at 15.00.21.jpeg}
+\end{center}
+
+\emph{Figure 6.14 : M. Faucon (géomètre-topographe) procédant au
+géoréférencement des beacons Marvelmind sur le site de test. Utilisant
+un télémètre laser professionnel et le référentiel RGF93/CC49
+(EPSG:3949), il a mesuré avec précision les coordonnées des 8 beacons,
+résolvant ainsi les problèmes d'auto-calibration rencontrés lors de la
+Phase A. Cette intervention a été déterminante pour le succès du
+projet.}
+
+J'ai développé un nœud ROS2 Python (\texttt{cc49\_to\_utm31\_full.py})
+utilisant la bibliothèque \texttt{pyproj} pour convertir en temps réel
+les positions Marvelmind de cc49 vers UTM31, permettant ainsi la
+comparaison directe avec la vérité terrain GPS RTK.
+
+\hypertarget{tests-avec-guxe9oruxe9fuxe9rencement---succuxe8s}{%
+\paragraph{6.7.2 Tests avec géoréférencement -
+Succès}\label{tests-avec-guxe9oruxe9fuxe9rencement---succuxe8s}}
+
+Les tests avec les coordonnées géoréférencées cc49 ont été beaucoup plus
+prometteurs que ceux de la Phase A. Les positions étaient stables et
+cohérentes, sans grands sauts, avec une précision visiblement améliorée.
+J'ai configuré les 2 submaps (4 beacons chacune) en utilisant les
+coordonnées cc49 comme référence géométrique, permettant au système
+Marvelmind de fonctionner de manière optimale.
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/Screenshot from 2025-10-16 14-51-17.png}
+\end{center}
+
+\emph{Figure 6.15 : Interface Marvelmind montrant les beacons
+correctement positionnés après géoréférencement cc49. Les coordonnées
+précises fournies par M. Faucon (géomètre-topographe) ont résolu
+immédiatement les problèmes d'auto-calibration. Les 2 submaps de 4
+beacons chacune sont clairement définies, permettant au système de
+fonctionner de manière optimale.}
+
+\hypertarget{duxe9couverte-majeure-11-hz-avec-submaps-bien-duxe9finies}{%
+\paragraph{6.7.3 Découverte majeure : 11 Hz avec submaps bien
+définies}\label{duxe9couverte-majeure-11-hz-avec-submaps-bien-duxe9finies}}
+
+Après avoir correctement défini les submaps avec les coordonnées
+précises, une observation surprenante s'est produite : la fréquence de
+mise à jour Marvelmind est passée de 3 Hz à 11 Hz ! Lorsque les submaps
+sont bien définies géométriquement, le système Marvelmind limite le
+temps de vol (TOF) de l'onde ultrasonore à la zone concernée, réduisant
+ainsi le temps d'attente entre émissions ultrasonores successives. Cette
+optimisation augmente la fréquence de mise à jour avec un gain de ×3.7
+en fréquence (3 Hz → 11 Hz). L'impact sur la qualité de l'estimation EKF
+est significatif : la période entre corrections Marvelmind passe de
+333ms à seulement 91ms, permettant une réactivité accrue du filtre.
+
+\hypertarget{acquisition-de-donnuxe9es-sur-machine-ruxe9elle-10-rosbags}{%
+\subsubsection{6.8 Acquisition de données sur machine réelle (10
+rosbags)}\label{acquisition-de-donnuxe9es-sur-machine-ruxe9elle-10-rosbags}}
+
+Le protocole d'acquisition a consisté à faire conduire la machine par M.
+Derbal en réalisant des trajectoires variées sur le site de test.
+L'enregistrement systématique de 10 rosbags a permis de capturer les
+topics Marvelmind (position 3D à 11 Hz, IMU à 100 Hz), la vérité terrain
+GPS RTK du SBG Ellipse (50 Hz, précision ±2 cm disponible en outdoor),
+ainsi que les commandes de contrôle et états machine.
+
+L'avantage majeur de ce protocole, comparé aux tests en laboratoire de
+la Section 5 où seul le Marvelmind brut servait de référence, réside
+dans la disponibilité du GPS RTK comme vérité terrain précise (±2 cm).
+Cette référence externe de haute qualité permet une optimisation
+rigoureuse de l'EKF basée sur une métrique objective. Les données
+capturées sont représentatives du comportement dynamique réel de la
+machine (vibrations moteur diesel, accélérations, terrain irrégulier),
+un aspect crucial pour l'optimisation finale des paramètres EKF.
+
+\hypertarget{optimisation-exhaustive-des-34-paramuxe8tres-ekf-avec-optuna}{%
+\subsubsection{6.9 Optimisation exhaustive des 34 paramètres EKF avec
+Optuna}\label{optimisation-exhaustive-des-34-paramuxe8tres-ekf-avec-optuna}}
+
+\textbf{Contexte} : En Section 5.7, une première optimisation limitée à
+Q et R avait permis d'atteindre 8 cm d'erreur sur trajectoires
+manuelles. Pour exploiter pleinement le potentiel du système sur machine
+réelle avec données GPS RTK, j'ai développé un \textbf{EKF complet avec
+34 paramètres optimisables} et lancé une optimisation bayésienne
+exhaustive.
+
+\hypertarget{les-34-paramuxe8tres-optimisuxe9s}{%
+\paragraph{6.9.1 Les 34 paramètres
+optimisés}\label{les-34-paramuxe8tres-optimisuxe9s}}
+
+Le bon fonctionnement de l'EKF repose sur le réglage de \textbf{34
+paramètres} regroupés en 9 catégories :
+
+\textbf{1. Bruits de processus Q (5 paramètres)} - Confiance dans le
+modèle dynamique : - \texttt{q\_pos} : Incertitude sur l'évolution de la
+position - \texttt{q\_vel} : Incertitude sur l'évolution de la vitesse -
+\texttt{q\_yaw} : Incertitude sur l'évolution de l'orientation -
+\texttt{q\_accel\_bias} : Incertitude sur la dérive des biais
+accélérométriques - \texttt{q\_gyro\_bias} : Incertitude sur la dérive
+des biais gyroscopiques
+
+\textbf{2. Bruits de mesure R (3 paramètres)} - Confiance dans les
+capteurs : - \texttt{r\_pos} : Incertitude des mesures Marvelmind
+(position) - \texttt{r\_vel} : Incertitude des mesures de vitesse (si
+activées) - \texttt{r\_yaw} : Incertitude des mesures d'orientation
+(double hedge)
+
+\textbf{3. Filtre complémentaire roll/pitch (3 paramètres)} - Estimation
+attitude par fusion acc/gyro : - \texttt{comp\_alpha} : Pondération
+accéléromètre vs gyroscope (0-1) - \texttt{comp\_dynamic\_weight} :
+Adaptation automatique selon magnitude accélération -
+\texttt{comp\_sigma} : Seuil d'accélération (m/s²) pour pondération
+adaptative
+
+\textbf{4. Configuration modèle EKF (6 paramètres)} - Choix
+architecturaux : - \texttt{ekf\_model} : Type de modèle (0=classique
+world-frame, 1=body-bias avec biais en body frame) -
+\texttt{pred\_order} : Ordre de prédiction (``yaw\_then\_trans'' ou
+``trans\_then\_yaw'') - \texttt{ekf\_couple\_v\_yaw} : Couplage
+vitesse/rotation (intégration rotation dans prédiction vitesse) -
+\texttt{ekf\_arc\_term} : Terme d'arc dans prédiction position (modèle
+classique uniquement) - \texttt{ekf\_use\_damping} : Amortissement
+linéaire sur vitesse (drag) - \texttt{yaw\_use\_meas\_update} : Mise à
+jour mesure yaw (vs prédiction pure gyro)
+
+\textbf{5. Fusion vitesse (5 paramètres)} - Utilisation mesures vélocité
+Marvelmind : - \texttt{use\_vel\_meas} : Activer fusion vitesse
+(calculée par différences finies position) - \texttt{vel\_lpf\_alpha} :
+Coefficient filtre passe-bas vitesse (lissage) - \texttt{vel\_tau\_s} :
+Constante de temps filtre vitesse (secondes) - \texttt{vel\_dt\_min} :
+Delta temps minimum pour calcul vitesse (éviter division par zéro) -
+\texttt{vel\_damping} : Coefficient amortissement vitesse
+
+\textbf{6. Aide yaw par cap (course-over-ground) (5 paramètres)} - Yaw
+depuis direction mouvement : - \texttt{use\_yaw\_from\_course} : Activer
+estimation yaw depuis cap - \texttt{yaw\_course\_vmin} : Vitesse minimum
+(m/s) pour fiabilité du cap - \texttt{yaw\_course\_min\_base} : Bruit de
+base (rad²) sur mesure cap - \texttt{yaw\_course\_R\_min} : Bruit
+plancher (rad²) indépendant vitesse - \texttt{yaw\_course\_R\_scale} :
+Facteur d'échelle bruit inversement proportionnel à la vitesse
+
+\textbf{7. Aide yaw centripète (3 paramètres)} - Yaw depuis accélération
+centripète en virage : - \texttt{use\_centripetal\_yaw} : Activer
+correction yaw/biais par accélération centripète - \texttt{cent\_vmin} :
+Vitesse minimum (m/s) pour utiliser accélération centripète -
+\texttt{cent\_R\_min} : Bruit minimum (rad²) sur mesure biais depuis
+centripète
+
+\textbf{8. Contrainte non-holonome (2 paramètres)} - Vitesse latérale
+nulle : - \texttt{use\_nonholonomic} : Activer contrainte (véhicule ne
+glisse pas latéralement) - \texttt{nonh\_R} : Bruit mesure ``vitesse
+latérale=0'' ((m/s)²)
+
+\textbf{9. Bras de levier IMU (3 paramètres)} - Compensation décalage
+IMU/centre rotation : - \texttt{use\_imu\_lever} : Activer compensation
+bras de levier - \texttt{imu\_lever\_x} : Distance X IMU/centre rotation
+(m, positif=avant) - \texttt{imu\_lever\_y} : Distance Y IMU/centre
+rotation (m, positif=gauche)
+
+\textbf{Défi} : L'espace de recherche est de dimension \textbf{34} avec
+interactions non-linéaires complexes entre paramètres. Un réglage manuel
+empirique nécessiterait des semaines et ne garantirait pas l'optimalité.
+
+\textbf{Solution} : Optimisation bayésienne automatique avec
+\textbf{Optuna} (Akiba et al., 2019) utilisant l'algorithme \textbf{TPE
+(Tree-structured Parzen Estimator)} (Bergstra et al., 2011).
+
+\hypertarget{duxe9finition-de-la-muxe9trique-derreur}{%
+\paragraph{6.9.2 Définition de la métrique
+d'erreur}\label{duxe9finition-de-la-muxe9trique-derreur}}
+
+La métrique utilisée est une erreur géométrique segment-par-segment
+basée sur les mesures Marvelmind brutes. Le principe repose sur une
+interpolation temporelle linéaire : pour chaque paire de points
+Marvelmind consécutifs A (temps tA) et B (temps tB), un segment de
+référence est formé. Pour chaque estimation EKF à l'instant t $\in$ (tA,
+tB{]}, l'algorithme calcule le coefficient d'interpolation linéaire u =
+(t - tA) / (tB - tA), puis le point cible P = A + u·(B - A), et enfin
+l'erreur euclidienne 2D $\|$EKF(t) - P$\|_2$.
+L'erreur globale est la moyenne arithmétique sur tous les points EKF.
+
+Cette métrique interne basée sur Marvelmind présente l'avantage d'être
+temporellement cohérente et représentative de la cohérence du filtre EKF
+avec les mesures ultrason. Il est important de noter que cette métrique
+n'est pas une comparaison directe avec le GPS RTK du SBG Ellipse. En
+effet, le hedge Marvelmind et le GPS RTK ne sont pas situés au même
+endroit sur la machine (décalage spatial), ce qui nécessiterait une
+transformation géométrique précise dépendant de l'estimation du yaw. Une
+comparaison directe introduirait donc une dépendance circulaire : pour
+valider le yaw, il faudrait utiliser une métrique qui dépend elle-même
+du yaw. La métrique segment-par-segment évite ce problème en restant
+cohérente dans le référentiel Marvelmind.
+
+\hypertarget{configuration-de-loptimisation-optuna}{%
+\paragraph{6.9.3 Configuration de l'optimisation
+Optuna}\label{configuration-de-loptimisation-optuna}}
+
+L'optimisation a été configurée avec l'algorithme TPE (Tree-structured
+Parzen Estimator) de Bergstra et al.~(2011) via le framework Optuna
+(Akiba et al., 2019). Chaque run d'optimisation a démarré avec 500
+startup trials d'exploration initiale aléatoire, puis a poursuivi
+jusqu'à atteindre potentiellement 300 000 essais maximum par run si la
+convergence n'était pas atteinte. Plusieurs runs d'optimisation ont été
+effectués avec ajouts progressifs de paramètres au modèle EKF.
+
+Cette stratégie multi-runs a permis d'explorer l'espace de recherche de
+manière structurée en ajoutant progressivement des paramètres au modèle
+EKF, identifiant ainsi les améliorations apportées par chaque famille de
+paramètres. L'algorithme TPE modélise la distribution des bons et
+mauvais paramètres séparément, permettant une exploration efficace de
+l'espace de recherche même en haute dimension (34 paramètres).
+
+\hypertarget{ruxe9sultats-de-loptimisation-sur-donnuxe9es-machine}{%
+\paragraph{6.9.4 Résultats de l'optimisation sur données
+machine}\label{ruxe9sultats-de-loptimisation-sur-donnuxe9es-machine}}
+
+L'optimisation exhaustive sur les 10 rosbags de test a produit des
+résultats exceptionnels. Sur un total de 5691 trials réalisés, le
+meilleur trial (Trial 4416) a atteint une erreur moyenne de 1.75 cm
+selon la métrique segment-par-segment. Les solutions performantes
+(erreur \textless{} 3 cm) ont été obtenues dès les 200-500 premiers
+essais de chaque run, démontrant l'efficacité de l'algorithme TPE pour
+explorer l'espace de recherche en haute dimension.
+
+L'amélioration par rapport à la première optimisation de la Section 5.7
+(limitée à Q et R uniquement, 8 cm d'erreur sur trajectoires manuelles)
+est significative : une réduction d'erreur de 75-80\% (8 cm → 1.75 cm).
+Cette performance résulte de la combinaison de plusieurs facteurs : des
+données machine réelles représentatives (comportement dynamique
+authentique vs trajectoires manuelles contrôlées), une métrique basée
+sur des mesures Marvelmind cohérentes, l'optimisation simultanée de 34
+paramètres (vs 9 paramètres initialement), et un modèle EKF complet avec
+aides multiples (centripète, yaw from course, non-holonomic, ZUPT).
+
+Les outils de validation ont permis d'analyser finement les résultats.
+PlotJuggler a assuré la visualisation temps réel des trajectoires
+estimées, les graphes de convergence Optuna ont suivi l'évolution de
+l'erreur au fil des trials, et les logs CSV détaillés (summary.csv,
+segment\_pointwise\_errors.csv) ont permis l'analyse post-optimisation
+des paramètres convergés.
+
+\hypertarget{analyse-de-la-convergence}{%
+\paragraph{6.9.5 Analyse de la
+convergence}\label{analyse-de-la-convergence}}
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth,keepaspectratio]{images/figures/convergence.png}
+\end{center}
+
+\emph{Figure 6.8 : Convergence de l'optimisation sur 5691 trials. Le
+graphique supérieur montre l'ensemble des trials avec la courbe
+cumulative du meilleur résultat (rouge). Le graphique inférieur zoome
+sur les 1000 premiers trials, montrant une convergence rapide dès les
+200-500 premiers essais. Le meilleur trial (4416) atteint 1.75 cm
+d'erreur.}
+
+L'analyse de la convergence révèle l'efficacité remarquable de
+l'algorithme TPE (Tree-structured Parzen Estimator). Sur les 5691 trials
+exécutés, seuls 9 ont échoué (0.2\%), démontrant la robustesse du
+processus d'optimisation. La convergence s'opère de manière
+caractéristique en deux phases : une phase d'exploration initiale (0-500
+trials) où l'erreur chute rapidement de \textasciitilde15 cm à
+\textasciitilde3 cm, suivie d'une phase d'exploitation fine (500-5691
+trials) où l'algorithme raffine progressivement les paramètres pour
+atteindre le minimum global de 1.75 cm au trial 4416.
+
+La distribution des erreurs montre une forte concentration autour de la
+médiane (2.92 cm), avec 60.5\% des trials produisant des résultats entre
+2.5 et 3.0 cm. Cette concentration étroite témoigne de la capacité de
+l'algorithme TPE à identifier rapidement la région prometteuse de
+l'espace de recherche en 34 dimensions.
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth,keepaspectratio]{images/figures/distribution.png}
+\end{center}
+
+\emph{Figure 6.9 : Distribution des erreurs sur 5682 trials valides. La
+forte concentration entre 2.5 et 3.0 cm (60.5\% des trials) montre
+l'efficacité du TPE. Le meilleur trial (1.75 cm, ligne verte) représente
+une performance exceptionnelle, tandis que la médiane (2.92 cm, ligne
+rouge) et la moyenne (5.46 cm, ligne orange) reflètent la présence de
+quelques outliers.}
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth,keepaspectratio]{images/figures/convergence_ranges.png}
+\end{center}
+
+\emph{Figure 6.10 : Évolution de la convergence par tranches de 1000
+trials. La meilleure erreur (courbe verte) décroît rapidement dans les
+3000 premiers trials puis se stabilise. La médiane (courbe orange)
+converge vers \textasciitilde2.9 cm dès les 1000 premiers trials,
+confirmant l'efficacité de l'exploration initiale.}
+
+\hypertarget{analyse-de-linfluence-des-paramuxe8tres}{%
+\paragraph{6.9.6 Analyse de l'influence des
+paramètres}\label{analyse-de-linfluence-des-paramuxe8tres}}
+
+Pour comprendre quels paramètres déterminent véritablement la
+performance de l'EKF, une analyse d'influence a été menée sur l'ensemble
+des 34 paramètres. L'influence est mesurée par la corrélation absolue
+$|\rho|$ avec l'erreur finale : plus cette valeur est
+élevée, plus le paramètre affecte significativement les résultats,
+quelle que soit la direction de l'effet. Cette approche permet
+d'identifier les paramètres critiques nécessitant un réglage soigneux et
+ceux ayant un impact marginal.
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth,keepaspectratio]{images/figures/influence_parametres.png}
+\end{center}
+
+\emph{Figure 6.11 : Influence absolue de l'ensemble des 13 paramètres
+numériques sur l'erreur finale. L'influence mesure l'importance du
+paramètre (\textbar corrélation\textbar) : une valeur élevée indique que
+le paramètre affecte fortement la performance, indépendamment du sens de
+variation.}
+
+\textbf{Les 3 paramètres les plus influents} :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{ekf\_model} (influence = 0.301, R² = 9.1\%) : Le paramètre le
+  plus déterminant de tous. Il contrôle le choix du modèle dynamique :
+  modèle 0 (world-frame classique) versus modèle 1 (body-bias où les
+  biais IMU sont modélisés dans le référentiel de la machine).
+  L'optimisation Optuna a massivement privilégié le modèle 1 (92\% des
+  trials), démontrant sa supériorité. \textbf{Explication physique} : Le
+  modèle body-frame capture mieux les vibrations réelles de la machine
+  car les biais accélérométriques sont physiquement liés au référentiel
+  du châssis. Lorsque la machine vibre, les biais IMU vibrent avec elle
+  dans le body-frame, alors qu'ils apparaissent comme des oscillations
+  complexes en world-frame.
+\item
+  \textbf{r\_pos} (influence = 0.277, R² = 7.7\%) : Le paramètre de
+  bruit de mesure de position Marvelmind dans la matrice de covariance R
+  de l'EKF. Il représente la confiance accordée aux mesures
+  ultrasonores. \textbf{Explication physique} : Une valeur r\_pos trop
+  élevée (faible confiance) empêche l'EKF de corriger efficacement la
+  dérive IMU par intégration - le filtre ignore alors les mesures
+  Marvelmind pourtant précises. Les meilleurs trials utilisent r\_pos $\approx$
+  0.0001-0.001, reflétant la haute qualité du géoréférencement cc49 par
+  géomètre professionnel. À l'inverse, un r\_pos trop faible rendrait le
+  système vulnérable aux outliers ultrasonores.
+\item
+  \textbf{comp\_alpha} (influence = 0.107, R² = 1.1\%) : Le coefficient
+  du filtre complémentaire pour l'estimation roll/pitch, fusionnant
+  gyroscope et accéléromètre. \textbf{Principe du filtre complémentaire}
+  : Ce filtre combine un filtre passe-haut sur le gyroscope (élimine la
+  dérive basse fréquence) et un filtre passe-bas sur l'accéléromètre
+  (élimine les vibrations haute fréquence). Alpha contrôle cette
+  séparation fréquentielle : \texttt{alpha} = $\tau/(\tau+\Delta t)$ où $\tau$ est la constante de
+  temps du filtre. \textbf{Physique sur machine vibrante} : Sur une
+  chargeuse de terrassement, l'accéléromètre mesure $\vec{g}$ (gravité) +
+  $\vec{a}_{vibrations}$ + $\vec{a}_{mouvement}$. Les vibrations mécaniques (moteur diesel,
+  chenilles, terrain) créent des accélérations parasites de plusieurs
+  m/s² à haute fréquence (\textgreater10 Hz), qui faussent l'estimation
+  d'attitude si on fait trop confiance à l'accéléromètre. Un \texttt{alpha} trop
+  faible (\textless0.3) donne trop de poids à l'accéléromètre : les
+  vibrations sont interprétées comme de vraies rotations, créant des
+  oscillations roll/pitch parasites à 10-20 Hz. Un \texttt{alpha} trop élevé
+  (\textgreater0.7) privilégie le gyroscope : la dérive gyroscopique
+  s'accumule (typiquement 0.01-0.1 °/s pour un MEMS), causant une dérive
+  angulaire de plusieurs degrés en quelques minutes. \textbf{Zone
+  optimale} : \texttt{alpha} $\approx$ 0.3-0.5 réalise le compromis optimal pour une
+  machine de chantier : filtre les vibrations tout en limitant la dérive
+  gyroscopique à \textless0.5° sur une mission de 10 minutes.
+\end{enumerate}
+
+\textbf{Paramètres d'importance modérée - Les matrices Q de bruit de
+processus} :
+
+Les paramètres de la matrice Q (q\_pos, q\_vel, q\_yaw, q\_accel\_bias,
+q\_gyro\_bias) présentent des influences modérées (0.03-0.07).
+\textbf{Signification physique de Q} : La matrice Q représente la
+confiance dans le modèle dynamique de l'EKF. Comme l'explique la
+littérature, ``Q est une fiction - il n'y a pas de capteur physique qui
+la mesure. Elle modélise uniquement à quel point vous faites confiance à
+votre modèle de dynamique.'' Plus précisément, Q quantifie les
+dynamiques non modélisées et les incertitudes paramétriques : un terrain
+irrégulier crée des accélérations non prédites (q\_pos, q\_vel), les
+changements de température dérivent les biais IMU (q\_accel\_bias,
+q\_gyro\_bias), et les glissements de chenilles violent les hypothèses
+du modèle (q\_yaw).
+
+\textbf{Effet sur le gain de Kalman} : Un Q élevé signifie ``je ne fais
+pas confiance au modèle'' → le filtre pondère davantage les mesures →
+estimation bruitée mais réactive. Un Q faible signifie ``le modèle est
+parfait'' → le filtre ignore les mesures → estimation lisse mais
+potentiellement dérivante. Le gain de Kalman optimal K =
+P·H\textsuperscript{T(H·P·H}T + R)\^{}-1 dépend du ratio Q/R : c'est
+pourquoi q\_pos (influence 0.069) et r\_pos (influence 0.277) sont
+interdépendants.
+
+\textbf{Influence modérée} : Ces paramètres ont une influence limitée
+car l'EKF s'adapte automatiquement via le gain de Kalman. Sur une
+machine de terrassement, les vraies dynamiques (accélérations terrain,
+patinage) sont partiellement compensées par l'ajustement continu de P
+(covariance de l'état). Cependant, des valeurs extrêmes causeraient des
+problèmes : Q→0 fige le filtre (ignore les mesures), Q→$\infty$ rend le filtre
+chaotique (suit le bruit de mesure).
+
+\textbf{Paramètres d'influence faible - Fusion de vitesse et
+amortissement} :
+
+Les paramètres de fusion de vitesse (vel\_lpf\_alpha, vel\_tau\_s,
+vel\_damping, r\_vel) ont une influence très faible (\textless0.05).
+\textbf{Explication} : L'EKF reçoit deux sources de vitesse : (1)
+intégration des accélérations IMU à 100 Hz (rapide, précise court terme
+mais dérivante), et (2) différences finies de position Marvelmind à 11
+Hz (lente, bruitée mais sans dérive). La faible influence de ces
+paramètres révèle que l'IMU domine déjà l'estimation de vitesse : $\dot{v}$ IMU
+= v + a·dt fournit une estimation de très bonne qualité à 100 Hz, tandis
+que v Marvelmind = $\Delta$pos/$\Delta$t n'est calculée que toutes les
+\textasciitilde90 ms avec un bruit numérique important (quantification
+de position / petit $\Delta$t).
+
+\textbf{vel\_damping (influence = 0.029)} : Modélise les forces de
+résistance au mouvement (friction chenilles-sol, traînée aérodynamique).
+En théorie, un amortissement de vitesse compense la dérive d'intégration
+IMU en appliquant un ``zero-velocity update'' continu : si aucune
+accélération n'est mesurée, la vitesse doit naturellement décroître
+(friction). La littérature montre que les ZUPT (Zero velocity UPdaTe)
+peuvent ``fournir une limite à l'erreur de vitesse et calibrer
+précisément les biais IMU''. Cependant, sur une machine en mouvement
+continu, les ZUPT classiques (détection d'arrêt) ne s'appliquent pas, et
+le damping continu a un effet marginal car la machine ne s'arrête jamais
+complètement.
+
+\textbf{vel\_lpf\_alpha et vel\_tau\_s (influence $\approx$ 0.05)} : Paramètres
+de filtrage passe-bas pour lisser v Marvelmind avant fusion. Leur
+influence négligeable confirme que cette fusion apporte peu : l'IMU
+suffit pour l'estimation de vitesse, et les corrections de position
+Marvelmind (via r\_pos) corrigent indirectement la vitesse par la
+dynamique du filtre.
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth,keepaspectratio]{images/figures/top_influences_detailed.png}
+\end{center}
+
+\emph{Figure 6.12 : Relation détaillée entre les 8 paramètres les plus
+influents et l'erreur finale. Chaque subplot montre le nuage de points
+(5682 trials) et la ligne de tendance linéaire. La séparation nette pour
+ekf\_model confirme la supériorité du modèle body-bias. La relation
+quasi-linéaire pour r\_pos démontre l'importance critique de la
+confiance dans les mesures Marvelmind.}
+
+L'analyse visuelle des scatter plots (Figure 6.12) révèle des
+comportements physiques interprétables et confirme les explications
+théoriques :
+
+\textbf{ekf\_model} : La séparation bimodale est flagrante - le modèle 0
+(world-frame) produit des erreurs dispersées autour de 4 cm tandis que
+le modèle 1 (body-bias) concentre les erreurs vers 2.8 cm. Cette
+dichotomie valide l'hypothèse physique : en modélisant les biais IMU
+dans le body-frame, le modèle 1 ``suit'' naturellement les vibrations du
+châssis sans les interpréter comme de vraies accélérations, alors que le
+modèle 0 doit continuellement distinguer vibrations et mouvement dans le
+world-frame, causant une instabilité chronique.
+
+\textbf{r\_pos} : La relation quasi-linéaire confirme le rôle critique
+de la confiance Marvelmind. Au-delà de r\_pos \textgreater{} 0.01
+(faible confiance), l'EKF privilégie l'intégration IMU : la dérive
+s'accumule linéairement dans le temps, et l'erreur explose
+systématiquement au-delà de 5 cm. À l'inverse, pour r\_pos \textless{}
+0.001, le filtre ``accroche'' aux mesures ultrasonores et l'erreur reste
+bornée. Ce comportement valide que \textbf{nous comparons effectivement
+à Marvelmind} : si r\_pos est trop élevé (on ne fait pas confiance à
+Marvelmind), le système dérive de la référence Marvelmind, augmentant
+mécaniquement notre métrique d'erreur basée sur cette même référence.
+
+\textbf{comp\_alpha} : La dispersion est plus importante (nuage de
+points large) car \texttt{alpha} interagit avec les vibrations locales qui
+varient selon la vitesse, le terrain et l'état mécanique de la machine.
+Néanmoins, une zone optimale émerge autour de 0.3-0.5 : en dessous, les
+essais souffrent de bruit d'attitude (vibrations mal filtrées),
+au-dessus, la dérive gyroscopique dégrade progressivement la
+localisation. Cette plage optimale correspond précisément à la coupure
+fréquentielle \textasciitilde1-2 Hz entre vibrations mécaniques
+(\textgreater10 Hz) et dérive gyroscopique (\textless0.1 Hz).
+
+\textbf{Paramètres Q (q\_pos, q\_vel, q\_yaw)} : Les nuages de points
+sont très dispersés avec des tendances faibles, confirmant que l'EKF
+auto-compense via le gain de Kalman. Le système est robuste à ces
+hyperparamètres tant qu'ils restent dans des plages raisonnables
+(10\^{}-4 à 10\^{}-1), validant l'approche bayésienne d'Optuna qui a pu
+explorer largement sans casser le filtre.
+
+\hypertarget{ruxe9sultats-finaux-et-tests-comparatifs}{%
+\subsubsection{6.10 Résultats finaux et tests
+comparatifs}\label{ruxe9sultats-finaux-et-tests-comparatifs}}
+
+\hypertarget{performance-du-systuxe8me-optimisuxe9}{%
+\paragraph{6.10.1 Performance du système
+optimisé}\label{performance-du-systuxe8me-optimisuxe9}}
+
+Le système EKF optimisé atteint une erreur moyenne de 1.75 cm selon la
+métrique segment-par-segment basée sur les mesures Marvelmind (Trial
+4416, meilleur résultat sur 5691 trials). La fréquence de mise à jour
+est de 100 Hz pour l'EKF, alimenté par les mesures Marvelmind à 11 Hz et
+l'IMU à 100 Hz. La latence de traitement est inférieure à 10 ms,
+garantissant un fonctionnement temps réel strict compatible avec le
+contrôle autonome.
+
+\hypertarget{comparaison-gps-rtk-vs-marvelmind-ekf}{%
+\paragraph{6.10.2 Comparaison GPS RTK vs Marvelmind +
+EKF}\label{comparaison-gps-rtk-vs-marvelmind-ekf}}
+
+En environnement outdoor, le GPS RTK du SBG Ellipse fournit une
+référence absolue avec une précision de ±2 cm, permettant une
+comparaison qualitative entre les deux systèmes de localisation. L'écart
+moyen observé entre la position GPS RTK et la position Marvelmind + EKF
+optimisé est d'environ ±5 cm. Cette différence peut s'expliquer par
+plusieurs facteurs : la précision intrinsèque du GPS RTK (±2 cm),
+l'erreur résiduelle de l'EKF selon la métrique interne (1.75 cm), et le
+décalage spatial entre le hedge Marvelmind et l'antenne GPS RTK sur la
+machine (nécessitant une transformation dépendant du yaw estimé).
+
+Cette performance est largement suffisante pour les applications visées.
+En terrassement, la tolérance typique est de ±10-20 cm, bien supérieure
+aux ±5 cm observés. Pour les passages étroits indoor, la marge de
+sécurité reste acceptable. Le système Marvelmind + EKF optimisé peut
+donc remplacer le GPS RTK en environnement indoor avec une qualité de
+localisation comparable et adaptée aux contraintes opérationnelles.
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-13.png}
+\end{center}
+
+\emph{Figure 6.16 : Comparaison des positions Marvelmind+EKF et GPS RTK
+SBG. Un espacement constant est observé entre les deux trajectoires. Cet
+écart est attendu et s'explique par plusieurs facteurs : la précision
+intrinsèque du GPS RTK (±2 cm), l'erreur résiduelle de l'EKF (1.75 cm
+selon métrique interne), et le décalage spatial entre le hedge
+Marvelmind et l'antenne GPS sur la machine.}
+
+
+\begin{center}
+\includegraphics[width=0.7\textwidth,keepaspectratio]{images/image-14.png}
+\end{center}
+
+\emph{Figure 6.17 : Comparaison des vitesses estimées par Marvelmind+EKF
+et GPS RTK SBG. Les deux sources montrent une cohérence satisfaisante
+dans l'estimation de la dynamique de la machine. L'EKF à 100 Hz fournit
+une estimation lissée et réactive fusionnant l'IMU et les mesures
+Marvelmind à 11 Hz, tandis que le GPS RTK à 50 Hz sert de référence de
+vérité terrain.}
+
+\hypertarget{tests-de-navigation-autonome}{%
+\subsubsection{6.11 Tests de navigation
+autonome}\label{tests-de-navigation-autonome}}
+
+\hypertarget{protocole-de-tests}{%
+\paragraph{6.11.1 Protocole de tests}\label{protocole-de-tests}}
+
+L'objectif de cette phase était de valider le fonctionnement du système
+Marvelmind en boucle fermée pour le contrôle autonome de la machine,
+allant au-delà du simple positionnement. La Caterpillar 953 (chargeuse
+sur chenilles) a été configurée en mode autonome, utilisant
+exclusivement la position EKF (Marvelmind + IMU) comme source de
+localisation, sans recours au GPS.
+
+\hypertarget{tests-ruxe9alisuxe9s---duxe9placements-en-ligne-droite}{%
+\paragraph{6.11.2 Tests réalisés - Déplacements en ligne
+droite}\label{tests-ruxe9alisuxe9s---duxe9placements-en-ligne-droite}}
+
+Les tests ont consisté en des déplacements en ligne droite sur des
+distances de 5 à 15 mètres, avec différentes vitesses testées (lente,
+moyenne, rapide). La machine était en contrôle autonome complet, sans
+intervention humaine. Les résultats ont été très encourageants : la
+machine a correctement suivi les chemins prévus sans déviation
+significative, avec une navigation stable et fluide, et une absence
+totale d'oscillations ou de comportements erratiques. Cette validation
+de bout en bout (Marvelmind → EKF → Contrôle → Actionneurs) démontre que
+le système fonctionne en contrôle autonome réel et confirme la viabilité
+opérationnelle.
+
+\hypertarget{prochaine-uxe9tape---trajectoires-avec-virages}{%
+\paragraph{6.11.3 Prochaine étape - Trajectoires avec
+virages}\label{prochaine-uxe9tape---trajectoires-avec-virages}}
+
+Par manque de temps avant la rédaction de ce rapport, les tests de
+navigation avec virages n'ont pas encore été réalisés. La prochaine
+étape consistera à tester des trajectoires comportant des virages
+(courbes, virages serrés, trajectoires complexes) pour valider la
+performance du système Marvelmind dans des parcours plus exigeants
+dynamiquement. Une analyse du comportement en accélération latérale
+(virages à différentes vitesses) permettra de caractériser les limites
+du système et d'identifier d'éventuels ajustements nécessaires.
+
+\hypertarget{synthuxe8se-des-ruxe9sultats-et-impact}{%
+\subsubsection{6.12 Synthèse des résultats et
+impact}\label{synthuxe8se-des-ruxe9sultats-et-impact}}
+
+Le système développé atteint une précision de 1.75 cm selon la métrique
+segment-par-segment (Trial 4416, meilleur sur 5691 trials), avec une
+fréquence de mise à jour EKF de 100 Hz permettant un contrôle temps
+réel. La comparaison avec le GPS RTK montre un écart de ±5 cm, validant
+la substituabilité du système Marvelmind en environnement indoor.
+
+Deux facteurs critiques de succès ont été identifiés : le
+géoréférencement professionnel cc49 (résolvant l'échec de
+l'auto-calibration avec ses erreurs de \textasciitilde10 cm), et
+l'optimisation bayésienne révélant l'importance du modèle body-frame et
+de la confiance dans les mesures Marvelmind (r\_pos $\approx$ 0.001).
+
+Le contrôle autonome a été validé sur déplacements en ligne droite de
+5-15 mètres. Les tests avec virages restent à effectuer pour
+caractériser les limites dynamiques.
+
+L'impact stratégique est l'ouverture de marchés indoor jusqu'alors
+inaccessibles (fonderies, atmosphères toxiques, centres de tri), où
+l'automatisation améliore directement la sécurité des opérateurs.
+
+\textbf{Transition} : Le système étant développé, déployé et validé en
+conditions réelles, la section finale propose un bilan réflexif sur les
+objectifs atteints, les compétences développées et les difficultés
+rencontrées, avant de dégager les perspectives d'amélioration et
+d'extension du système pour les prochaines étapes du projet.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{conclusion-et-perspectives}{%
+\subsection{7. Conclusion et
+perspectives}\label{conclusion-et-perspectives}}
+
+\hypertarget{bilan-du-stage}{%
+\subsubsection{7.1 Bilan du stage}\label{bilan-du-stage}}
+
+\hypertarget{objectifs-atteints}{%
+\paragraph{7.1.1 Objectifs atteints}\label{objectifs-atteints}}
+
+Les cinq objectifs fixés en début de stage (familiarisation, validation
+Marvelmind, fusion multisensorielle, optimisation, déploiement machine)
+ont été réalisés. Le système final atteint une précision de 1.75 cm,
+dépassant l'objectif initial de localisation centimétrique.
+
+Plusieurs contributions non prévues ont émergé : développement d'un EKF
+sur mesure suite à l'échec du mode Real-Time Player (délai 3-5s
+incompatible), méthodologie d'optimisation sophistiquée avec métrique
+segment-par-segment, et conception de supports mécaniques
+reproductibles. La collaboration avec M. Faucon pour le géoréférencement
+cc49 a permis de contourner l'échec de l'auto-calibration
+(\textasciitilde10 cm d'erreur), démontrant l'importance de valider les
+hypothèses critiques avant le déploiement.
+
+\hypertarget{compuxe9tences-mises-en-ux153uvre}{%
+\paragraph{7.1.2 Compétences mises en
+œuvre}\label{compuxe9tences-mises-en-ux153uvre}}
+
+Ce stage m'a permis de mettre en pratique les connaissances théoriques
+de ma formation en robotique (filtrage de Kalman étendu, fusion de
+capteurs, architecture ROS2) dans un contexte industriel exigeant sur
+système réel. L'optimisation bayésienne via Optuna/TPE sur 34 paramètres
+simultanés a nécessité une rigueur scientifique dans la définition de
+métriques et la validation expérimentale.
+
+La méthode agile d'HERACLES (sprints, 1-to-1 mensuels, présentations
+hebdomadaires) m'a confronté aux réalités de la collaboration
+pluridisciplinaire et de la communication technique en équipe. La
+conception mécanique (CAO FreeCAD, impression 3D Bambu Lab) pour les
+supports de beacons a complété ces compétences software par une
+dimension hardware pratique.
+
+\hypertarget{difficultuxe9s-rencontruxe9es-et-recul-critique}{%
+\paragraph{7.1.3 Difficultés rencontrées et recul
+critique}\label{difficultuxe9s-rencontruxe9es-et-recul-critique}}
+
+\textbf{Difficulté 1 : Échec de l'auto-calibration en conditions
+réelles}
+
+\emph{Analyse} : J'ai initialement sous-estimé l'impact des conditions
+environnementales (température, vent) sur la mesure ultrasonore. Les
+tests en laboratoire ne reflétaient pas toutes les contraintes du
+déploiement réel.
+
+\emph{Leçon apprise} : \textbf{Toujours tester dans des conditions les
+plus proches possibles de l'utilisation finale}. Réaliser des tests
+intermédiaires en conditions dégradées pour identifier les limitations
+avant le déploiement final.
+
+\emph{Solution apportée} : Collaboration avec M. Faucon pour revoir la
+stratégie, développement d'une solution mécanique alternative (supports
+avec marquage) garantissant la reproductibilité.
+
+\textbf{Difficulté 2 : Outliers persistants malgré l'EKF}
+
+\emph{Analyse} : Les seuils de rejet d'outliers optimisés étaient un
+compromis : trop stricts → perte de mesures valides, trop laxistes →
+outliers passent.
+
+\emph{Solution partielle} : Analyse statistique des résidus pour
+ajustement contextuel des seuils. Pondération adaptative de la
+covariance de mesure selon la cohérence spatiale.
+
+\emph{Perspective} : Intégrer des méthodes plus sophistiquées (RANSAC,
+M-estimateurs robustes).
+
+\textbf{Difficulté 3 : Calibration inter-zones}
+
+\emph{Leçon apprise} : La topographie manuelle est source d'erreur
+humaine. Une auto-calibration inter-zones serait plus fiable (voir
+perspectives).
+
+\hypertarget{perspectives-et-ouvertures}{%
+\subsubsection{7.2 Perspectives et
+ouvertures}\label{perspectives-et-ouvertures}}
+
+\hypertarget{amuxe9lioration-de-lauto-calibration}{%
+\paragraph{7.2.1 Amélioration de
+l'auto-calibration}\label{amuxe9lioration-de-lauto-calibration}}
+
+L'échec de l'auto-calibration en conditions réelles outdoor a mis en
+évidence la nécessité d'améliorer cette fonctionnalité pour de futurs
+déploiements. Plusieurs pistes d'amélioration peuvent être explorées.
+Une auto-calibration assistée combinant une mesure grossière initiale
+(lunette d'altimétrie, laser métrique) avec un raffinement automatique
+par optimisation permettrait de bénéficier à la fois de la rapidité de
+la mesure manuelle et de la précision de l'algorithme.
+L'auto-calibration inter-zones pourrait automatiser la mesure de la
+transformation géométrique entre deux submaps adjacentes, réduisant les
+erreurs humaines lors de la topographie manuelle. Enfin, un robot dédié
+à la calibration pourrait parcourir la zone avant le déploiement
+opérationnel, enregistrant des données pour optimiser les positions des
+beacons et affiner leur géoréférencement.
+
+\hypertarget{planification-automatique-de-la-position-des-balises}{%
+\paragraph{7.2.2 Planification automatique de la position des
+balises}\label{planification-automatique-de-la-position-des-balises}}
+
+Le positionnement optimal des beacons est actuellement déterminé de
+manière empirique. Un outil d'aide à la décision pourrait automatiser
+cette étape en partant du plan CAO du site et des trajectoires prévues
+pour les machines autonomes. Un algorithme d'optimisation calculerait
+les positions optimales des beacons en maximisant simultanément la
+couverture spatiale, la redondance (plusieurs beacons visibles en chaque
+point), et la géométrie de trilatération (angles favorables pour
+minimiser l'incertitude). Cet outil réduirait les temps de déploiement
+et améliorerait la robustesse du système.
+
+\hypertarget{tests-en-vuxe9ritable-environnement-indoor}{%
+\paragraph{7.2.3 Tests en véritable environnement
+indoor}\label{tests-en-vuxe9ritable-environnement-indoor}}
+
+La prochaine étape critique consiste à déployer le système dans un
+bâtiment industriel réel pour valider son fonctionnement dans les
+conditions opérationnelles cibles. Cela nécessitera de caractériser le
+comportement avec des structures métalliques omniprésentes (réflexions
+ultrasonores, trajets multiples), de gérer la présence de poussière
+pouvant perturber la ligne de vue ultrasonore, et d'intégrer le système
+dans les workflows industriels existants (fonderies pour la manutention
+de métaux en fusion, centres de tri des déchets en atmosphères toxiques,
+centrales de mélange béton indoor).
+
+\hypertarget{tests-sur-chargeuse-uxe0-pneus-et-guxe9nuxe9ralisation}{%
+\paragraph{7.2.4 Tests sur chargeuse à pneus et
+généralisation}\label{tests-sur-chargeuse-uxe0-pneus-et-guxe9nuxe9ralisation}}
+
+Une étape intermédiaire cruciale consiste à valider le système sur la
+chargeuse à pneus Cat 953, qui présente un profil vibratoire différent
+de la version chenilles testée lors de ce stage. L'acquisition de
+rosbags représentatifs sur cette machine permettrait de ré-entraîner
+l'EKF avec Optuna sur ces nouvelles données, caractérisant ainsi
+l'impact des vibrations pneus versus chenilles. Une fois l'EKF optimisé
+sur cette configuration, des tests de navigation autonome pourraient
+être menés pour valider le contrôle en boucle fermée. Cette validation
+sur une seconde machine démontrerait la généralisation de l'approche
+développée et permettrait d'identifier les paramètres EKF spécifiques à
+chaque type de châssis versus ceux universels au système Marvelmind.
+
+\hypertarget{conclusion-finale}{%
+\subsubsection{7.3 Conclusion finale}\label{conclusion-finale}}
+
+Ce stage au sein d'HERACLES Robotics a permis de lever un verrou
+technologique majeur pour le terrassement autonome indoor : développer
+un système de localisation haute précision sans GPS. Le système final
+atteint une précision de 1.75 cm en conditions réelles sur machine,
+validant la faisabilité technique de l'approche Marvelmind + EKF
+optimisé.
+
+Sur le plan technique, l'optimisation bayésienne sur 5691 trials a
+révélé que le modèle body-frame (biais IMU dans le référentiel machine)
+et la confiance dans les mesures Marvelmind (r\_pos $\approx$ 0.001) sont les
+facteurs déterminants de la performance. Le géoréférencement
+professionnel s'est révélé indispensable, l'auto-calibration Marvelmind
+présentant des erreurs de \textasciitilde10 cm incompatibles avec les
+objectifs.
+
+Sur le plan personnel, ce stage m'a confronté aux réalités du
+développement sur système réel : l'échec de l'auto-calibration a
+nécessité un pivot stratégique vers le géoréférencement externe, et les
+tests terrain ont révélé des contraintes (hauteur de plafond,
+logistique) non anticipées en phase de conception. La collaboration avec
+une équipe pluridisciplinaire (M. Piron pour la logistique, M. Le Floch
+pour les mesures, M. Faucon pour la stratégie, M. Letourneur pour
+l'intégration hardware) a souligné l'importance de la communication
+transverse en contexte industriel.
+
+Les compétences développées en fusion de capteurs, optimisation
+bayésienne (Optuna/TPE) et développement ROS2 temps réel constituent un
+socle solide pour ma pratique future de l'ingénierie robotique. La
+principale leçon retenue concerne l'importance de valider les hypothèses
+critiques (ici, la qualité de l'auto-calibration) avant un déploiement
+terrain coûteux.
+
+L'impact socio-économique du projet est significatif : automatiser les
+environnements les plus dangereux (fonderies, atmosphères toxiques,
+centres de tri) améliore directement la sécurité des opérateurs tout en
+ouvrant de nouveaux marchés pour HERACLES Robotics.
+
+
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{table-des-figures}{%
+\subsection{7.4 Table des figures}
+\small\label{table-des-figures}}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule
+\begin{minipage}[b]{0.24\columnwidth}\raggedright
+Numéro\strut
+\end{minipage} & \begin{minipage}[b]{0.21\columnwidth}\raggedright
+Titre\strut
+\end{minipage} & \begin{minipage}[b]{0.27\columnwidth}\raggedright
+Section\strut
+\end{minipage} & \begin{minipage}[b]{0.18\columnwidth}\raggedright
+Page\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 1.1\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Organigramme de l'équipe HERACLES Robotics\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+1.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 1.2\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Photo du dépôt HERACLES à Gargenville\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+1.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 3.1\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Exemple de submap Marvelmind 20m × 20m\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3.2.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 3.2\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Super-beacon industriel Marvelmind\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3.2.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 3.3\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Beacon Rx-only industriel Marvelmind\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3.2.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 3.4\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Architecture multi-submaps Marvelmind\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+3.2.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.1\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Beacon Marvelmind installé en extérieur (tests initiaux)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.2\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Interface de supervision Marvelmind temps réel\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.3\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Vue aérienne disposition beacons tests extérieurs\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.4\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Beacon Rx-only fixé au plafond dépôt HERACLES\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.5\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Graphique trajectoire intérieur avec outlier isolé\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.3\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.6\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Comparaison EKF vs Marvelmind (paramètres initiaux, 20-30 cm RMS)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.7\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 5.7\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Comparaison EKF vs Marvelmind (après optimisation Q/R, 8 cm RMS)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+5.7\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.1\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Quatre madriers de 4m avec beacons Marvelmind\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.2.1\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.2\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Détail madrier avec système fixation orientable\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.2.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.3\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Modèle CAO 3D du support beacon (FreeCAD)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.2.3\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.4\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Système fixation complet (magic arm + support + beacon)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.2.3\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.5\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Chargeuse Cat 953 instrumentée en zone de test\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.3.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.6\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Détail 2 hedges Marvelmind sur toit Cat 953\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.3.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.7\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Carte positionnement 8 beacons (2 submaps)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.5\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.8\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Convergence optimisation Optuna (5691 trials)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.9.5\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.9\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Distribution erreurs 5682 trials valides\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.9.5\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.10\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Convergence par tranches de 1000 trials\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.9.5\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.11\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Influence absolue 13 paramètres numériques EKF\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.9.6\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.12\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Analyse détaillée top 8 paramètres influents\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.9.6\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.13\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Résultats de l'auto-calibration (échec en extérieur)\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.6.3\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.14\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Intervention de M. Faucon pour géoréférencement cc49\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.7.1\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.15\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Interface Marvelmind avec beacons géoréférencés cc49\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.7.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.16\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Comparaison position Marvelmind+EKF vs GPS RTK SBG\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.10.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.24\columnwidth}\raggedright
+Figure 6.17\strut
+\end{minipage} & \begin{minipage}[t]{0.21\columnwidth}\raggedright
+Comparaison vitesse Marvelmind+EKF vs GPS RTK SBG\strut
+\end{minipage} & \begin{minipage}[t]{0.27\columnwidth}\raggedright
+6.10.2\strut
+\end{minipage} & \begin{minipage}[t]{0.18\columnwidth}\raggedright
+-\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\textbf{Total : 30 figures}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\clearpage
+\hypertarget{ruxe9fuxe9rences}{%
+\subsection{8. Références}\label{ruxe9fuxe9rences}}
+
+\hypertarget{documentations-techniques}{%
+\subsubsection{Documentations
+techniques}\label{documentations-techniques}}
+
+\begin{itemize}
+\item
+  \textbf{Marvelmind Robotics} (2024). \emph{Marvelmind Indoor
+  Navigation System - User Manual}.
+  \url{https://marvelmind.com/pics/marvelmind_navigation_system_manual.pdf}
+\item
+  \textbf{SBG Systems} (2024). \emph{Ellipse Series - Reference Manual}.
+  \url{https://www.sbg-systems.com}
+\item
+  \textbf{ROS2 Documentation} (2024). \emph{ROS2 Humble Documentation}.
+  \url{https://docs.ros.org/en/humble/}
+\end{itemize}
+
+\hypertarget{ouvrages-de-ruxe9fuxe9rence}{%
+\subsubsection{Ouvrages de
+référence}\label{ouvrages-de-ruxe9fuxe9rence}}
+
+\begin{itemize}
+\item
+  Thrun, S., Burgard, W., Fox, D. (2005). \emph{Probabilistic Robotics}.
+  MIT Press. (Référence pour l'EKF et la localisation robotique)
+\item
+  Bar-Shalom, Y., Li, X. R., Kirubarajan, T. (2001). \emph{Estimation
+  with Applications to Tracking and Navigation}. Wiley. (Filtrage de
+  Kalman et fusion de données)
+\end{itemize}
+
+\hypertarget{articles-scientifiques}{%
+\subsubsection{Articles scientifiques}\label{articles-scientifiques}}
+
+\begin{itemize}
+\item
+  Welch, G., Bishop, G. (2006). \emph{An Introduction to the Kalman
+  Filter}. University of North Carolina at Chapel Hill, Department of
+  Computer Science.
+\item
+  Akiba, T., Sano, S., Yanase, T., Ohta, T., Koyama, M. (2019).
+  \emph{Optuna: A Next-generation Hyperparameter Optimization
+  Framework}. Proceedings of the 25th ACM SIGKDD International
+  Conference on Knowledge Discovery \& Data Mining.
+\item
+  Bergstra, J., Bardenet, R., Bengio, Y., Kégl, B. (2011).
+  \emph{Algorithms for Hyper-Parameter Optimization}. NIPS.
+  (Tree-structured Parzen Estimator - TPE)
+\end{itemize}
+
+\hypertarget{comparaisons-de-systuxe8mes-de-localisation-indoor}{%
+\subsubsection{Comparaisons de systèmes de localisation
+indoor}\label{comparaisons-de-systuxe8mes-de-localisation-indoor}}
+
+\begin{itemize}
+\item
+  Zafari, F., Gkelias, A., Leung, K. K. (2019). \emph{A Survey of Indoor
+  Localization Systems and Technologies}. IEEE Communications Surveys \&
+  Tutorials, 21(3), 2568-2599.
+\item
+  Brena, R. F., García-Vázquez, J. P., Galván-Tejada, C. E.,
+  Muñoz-Rodriguez, D., Vargas-Rosales, C., Fangmeyer, J. (2017).
+  \emph{Evolution of Indoor Positioning Technologies: A Survey}. Journal
+  of Sensors, 2017.
+\end{itemize}
+
+\hypertarget{donnuxe9es-sectorielles-et-rse}{%
+\subsubsection{Données sectorielles et
+RSE}\label{donnuxe9es-sectorielles-et-rse}}
+
+\begin{itemize}
+\item
+  \textbf{INRS} (2024). \emph{Analyse des accidents du BTP répertoriés
+  dans Epicea}. Note documentaire ND 2322. \url{https://www.inrs.fr}
+\item
+  \textbf{Assurance Maladie - Risques Professionnels} (2024).
+  \emph{Rapport annuel 2023}. \url{https://www.ameli.fr}
+\item
+  \textbf{France Travail} (2024). \emph{Enquête Besoins en Main-d'Œuvre
+  (BMO) 2024}. \url{https://www.francetravail.fr}
+\item
+  \textbf{AFP / Études sectorielles BTP} : Données sur la réduction de
+  consommation de carburant avec machines autonomes (17\%). Sources
+  diverses rapports sectoriels et constructeurs (Caterpillar, Liebherr,
+  etc.).
+\item
+  \textbf{Hiboo} (2024). \emph{Dépenses en carburant : comment réduire
+  sa facture grâce au temps de ralenti ?} \url{https://www.hiboo.io}
+\end{itemize}
+
+\hypertarget{code-source-du-projet}{%
+\subsubsection{Code source du projet}\label{code-source-du-projet}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Dépôt GitHub HERACLES Robotics} : \emph{Intégration système
+  Marvelmind avec ROS2}.
+  \url{https://github.com/HeraclesRobotics/marevlmind_heracles_upstream}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Nœuds ROS2 développés durant le stage
+  \item
+    EKF optimisé avec 34 paramètres
+  \item
+    Scripts d'optimisation Optuna
+  \item
+    Conversion cc49 → UTM31
+  \item
+    Configuration système Marvelmind (submaps, beacons)
+  \end{itemize}
+\end{itemize}
+
+\end{document}

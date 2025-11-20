@@ -1,0 +1,20 @@
+graph LR
+    A[Marvelmind 5-10 Hz] --> D[Dead Reckoning]
+    B[IMU 100 Hz] --> D
+    A --> E[Filtre Complémentaire]
+    B --> E
+    A --> F[EKF]
+    B --> F
+
+    D --> D1[Dérive quadratique<br/>Pas d'optimisation]
+    D1 --> D2[Insuffisant]
+
+    E --> E1[Pas d'estimation vitesse<br/>Réglage empirique]
+    E1 --> E2[Insuffisant]
+
+    F --> F1[Position + Vitesse<br/>Gestion outliers<br/>Optimal]
+    F1 --> F2[SÉLECTIONNÉ]
+
+    style F2 fill:#90EE90,stroke:#2d6a2d,color:#000
+    style D2 fill:#FFB6C6,stroke:#8b0000,color:#000
+    style E2 fill:#FFB6C6,stroke:#8b0000,color:#000

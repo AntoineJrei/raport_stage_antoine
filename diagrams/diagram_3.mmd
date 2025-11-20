@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Capteurs
+        A[IMU Marvelmind<br/>100 Hz]
+        B[Position Marvelmind<br/>5-10 Hz]
+    end
+
+    subgraph EKF["EKF (100 Hz)"]
+        C[Prédiction<br/>Modèle dynamique + IMU]
+        D[Correction<br/>Mesures position]
+        C --> D
+        D --> C
+    end
+
+    A --> C
+    B --> D
+
+    subgraph État estimé
+        E[Position x,y<br/>Vitesse vx,vy<br/>Orientation yaw<br/>Biais IMU]
+    end
+
+    EKF --> E
+    E --> F[Contrôle machine<br/>100 Hz]
+
+    style E fill:#90EE90,stroke:#2d6a2d,color:#000

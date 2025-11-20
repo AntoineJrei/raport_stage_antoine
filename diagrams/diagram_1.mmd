@@ -1,0 +1,29 @@
+graph TD
+    A[Technologies de localisation indoor] --> B[RSSI]
+    A --> C[LiDAR SLAM]
+    A --> D[UWB]
+    A --> E[IMU seule]
+    A --> F[Ultrasons Marvelmind]
+
+    B --> B1[Précision: 3-15 m]
+    B1 --> B2[ÉLIMINÉ - Précision inadéquate]
+
+    C --> C1[Précision: 1-5 cm]
+    C1 --> C2[Sensibilité poussière + coût élevé]
+    C2 --> C3[ÉLIMINÉ - Robustesse insuffisante]
+
+    D --> D1[Précision: 10-30 cm]
+    D1 --> D2[ÉLIMINÉ - Besoin 2-5 cm]
+
+    E --> E1[Dérive quadratique]
+    E1 --> E2[ÉLIMINÉ - Nécessite recalage externe]
+
+    F --> F1[Précision: ±2 cm]
+    F1 --> F2[Robuste EM + déterministe]
+    F2 --> F3[SÉLECTIONNÉ]
+
+    style F3 fill:#90EE90,stroke:#2d6a2d,color:#000
+    style B2 fill:#FFB6C6,stroke:#8b0000,color:#000
+    style C3 fill:#FFB6C6,stroke:#8b0000,color:#000
+    style D2 fill:#FFB6C6,stroke:#8b0000,color:#000
+    style E2 fill:#FFB6C6,stroke:#8b0000,color:#000
